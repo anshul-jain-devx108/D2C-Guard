@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/logo.png" alt="D2C Guard Logo" width="180" />
+</p>
+
 # D2C Guard (Design-to-Code Guard)
 
 A standalone, reusable **Design-to-Code (D2C) & GitHub best-practices plugin** for **any frontend project** — compatible with **Antigravity**, **Claude Code**, **Cursor**, and **Codex**.

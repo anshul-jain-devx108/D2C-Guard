@@ -36,6 +36,24 @@ const CHECKS = [
     hint: "Keep data backend-driven; confirm API contract before mocking.",
     stripComments: true,
   },
+  {
+    name: "Avoid transition-all / transition: all",
+    re: /\btransition(?:-all|:\s*all\b)/,
+    hint: "List explicit compositor-friendly properties (e.g., transition-colors, transform, opacity).",
+    stripComments: true,
+  },
+  {
+    name: "Viewport disables user zoom",
+    re: /\b(?:user-scalable\s*=\s*no|maximum-scale\s*=\s*1(?:\.0)?)\b/i,
+    hint: "Never disable pinch-to-zoom (breaks accessibility).",
+    stripComments: true,
+  },
+  {
+    name: "Blocked paste handler",
+    re: /onPaste\s*=\s*\{[^}]*preventDefault\s*\(/,
+    hint: "Never block pasting into inputs (hurts password managers & usability).",
+    stripComments: true,
+  },
 ];
 
 function stripCodeComments(text) {

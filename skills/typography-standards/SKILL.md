@@ -53,7 +53,7 @@ Pick **one** ratio per product and round generated steps to clean whole pixels:
 - **Rich text structure:** Never ship walls of plain text — break content into clear headings, consistent paragraph gaps, bullet lists, blockquotes, highlights, and crisp dividers (using Auto Layout / two-column layouts cleanly inside standard `1440–1920px` desktop frames with `max-width` content containers).
 - **Glyphs, punctuation & script support:**
   - Verify your chosen font actually contains all required **glyphs** (currency symbols like `₹`/`$`/`€`, extended Latin accents, or regional scripts like Devanagari/Arabic).
-  - Use real typographic punctuation (`“ ”`, `’`, `—`, `–`) instead of raw straight quotes/double hyphens, and declare `<html lang="...">` so browsers and screen readers pick proper glyphs and pronunciation.
+  - Use real typographic punctuation (`“ ”`, `’`, `—`, `–`, **`…`** instead of `...` — especially in `"Loading…"`/`"Saving…"` and placeholders), non-breaking spaces for tight pairs (`10&nbsp;MB`, `⌘&nbsp;K`), and declare `<html lang="...">` so browsers and screen readers pick proper glyphs and pronunciation.
   - Only use font glyphs/symbols where supported across fallback stacks — for UI icons, prefer your project's locked icon library over obscure Unicode characters.
 - **Contrast:** Minimum **4.5:1** for normal text, **3:1** for large text (`≥ 18px` bold or `≥ 24px` regular) in **both Light and Dark** modes.
 - **Heading hierarchy:** One `<h1>` per page; never skip levels (`h1 → h3`) just to get a smaller font size — use semantic headings paired with type classes/tokens.

@@ -341,6 +341,20 @@ test("scanText honors hygiene.allowHex while still catching other hex colors", (
   assert.equal(scanText("const a = '#DF9332'; const b = '#ff0000';", "src/features/a.tsx", cfg).length, 1);
 });
 
+// 9. Web Interface Guidelines anti-pattern checks
+test("Hygiene check catches transition-all, blocked paste, and disabled zoom", () => {
+  assert.match(scanText('className="transition-all"', "src/features/a.tsx").join("\n"), /transition/);
+  assert.match(scanText(".x { transition: all 0.2s; }", "src/styles/a.css").join("\n"), /transition/);
+  assert.match(
+    scanText('<input onPaste={(e) => e.preventDefault()} />', "src/features/a.tsx").join("\n"),
+    /paste/i
+  );
+  assert.match(
+    scanText('content="width=device-width, maximum-scale=1"', "src/app/layout.tsx").join("\n"),
+    /zoom/i
+  );
+});
+
 console.log("");
 if (failures > 0) {
   console.error(`RESULT: ${failures} test(s) failed.`);

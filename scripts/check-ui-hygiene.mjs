@@ -4,36 +4,57 @@ import path from "node:path";
 
 const UI_FILE_RE = /\.(tsx|jsx|ts|js|css)$/i;
 const SKIP_PATH_RE =
-  /(globals\.css|tokens?\.(ts|tsx|js|jsx|css|json)|theme\.(ts|tsx|js|jsx|css|json)|node_modules|\.next|dist|build)/i;
+  /(?:^|[\\/])(?:globals\.css|tokens?\.(?:ts|tsx|js|jsx|css|json)|theme\.(?:ts|tsx|js|jsx|css|json))(?:$)|(?:^|[\\/])(?:node_modules|\.next|dist|build)(?:[\\/]|$)/i;
 const IN_SCOPE_RE = /(^|[\\/])src[\\/](components|features|pages|screens|views|routes|app|styles)[\\/]/i;
 
 const CHECKS = [
   {
     name: "Raw hex color",
-    re: /#(?:[0-9a-fA-F]{8}|[0-9a-fA-F]{6}|[0-9a-fA-F]{4}|[0-9a-fA-F]{3})\b/,
+    re: /(?<=[:=(\[\s,'"`])#(?:[0-9a-fA-F]{8}|[0-9a-fA-F]{6}|[0-9a-fA-F]{4}|[0-9a-fA-F]{3})\b(?!\s*[{,+~>])/,
     hint: "Use semantic design tokens instead of raw hex colors.",
+    stripComments: true,
+    ignoreCssSelectors: true,
   },
   {
     name: "Raw rgb()/hsl() color",
     re: /\b(?:rgba?|hsla?)\(\s*[\d.]+/,
     hint: "Use semantic design tokens instead of raw rgb()/hsl() values.",
+    stripComments: true,
   },
   {
     name: "Manual dark: color override",
     re: /\bdark:(bg|text|border|ring|fill|stroke)-/,
     hint: "Use semantic CSS variables instead of manual dark: color overrides.",
+    stripComments: true,
   },
   {
     name: "Hardcoded mock/dummy data",
     re: /\bconst\s+(MOCK|DUMMY|FAKE|SAMPLE)_[A-Z0-9_]*\s*=\s*[\[{]/,
     hint: "Keep data backend-driven; confirm API contract before mocking.",
+    stripComments: true,
   },
 ];
 
-export function scanText(text) {
+function stripCodeComments(text) {
+  return text
+    .replace(/\/\*[\s\S]*?\*\//g, "")
+    .replace(/(^|[^:])\/\/.*$/gm, "$1");
+}
+
+function stripCssSelectorHeads(text) {
+  // Replace CSS selector lines/prefixes before '{' so '#add {' or '#bad,' aren't flagged as hex colors.
+  return text.replace(/^[^{};]*?(?=\{)/gm, "");
+}
+
+export function scanText(text, filePath = "") {
+  const cleaned = stripCodeComments(text);
+  const isCss = /\.css$/i.test(filePath);
+  const cssCleaned = isCss ? stripCssSelectorHeads(cleaned) : cleaned;
+
   const findings = [];
   for (const check of CHECKS) {
-    const match = text.match(check.re);
+    const target = check.ignoreCssSelectors ? cssCleaned : check.stripComments ? cleaned : text;
+    const match = target.match(check.re);
     if (match) {
       findings.push(`${check.name} ("${match[0]}") — ${check.hint}`);
     }
@@ -54,7 +75,7 @@ function scanDirectory(dir) {
       IN_SCOPE_RE.test(full)
     ) {
       const content = fs.readFileSync(full, "utf8");
-      const findings = scanText(content);
+      const findings = scanText(content, full);
       if (findings.length > 0) {
         console.log(`\n${full}`);
         for (const f of findings) console.log(`  - ${f}`);
@@ -96,18 +117,6 @@ function extractHookInput(payload) {
   };
 }
 
-function allowResponse(format) {
-  if (format === "claude") {
-    return {
-      hookSpecificOutput: {
-        hookEventName: "PreToolUse",
-        permissionDecision: "allow",
-      },
-    };
-  }
-  return { decision: "allow" };
-}
-
 function askResponse(format, reason) {
   if (format === "claude") {
     return {
@@ -130,20 +139,19 @@ if (dirIdx !== -1 && process.argv[dirIdx + 1]) {
   process.exit(total > 0 ? 1 : 0);
 }
 
-// Hook mode (supports both Antigravity & Claude Code PreToolUse stdin/stdout contracts)
+// Hook mode (supports both Antigravity & Claude Code PreToolUse stdin/stdout contracts).
+// IMPORTANT: Never emit "allow" — stay silent (exit 0, empty stdout) when no finding is triggered
+// so normal host permission prompts remain intact for every file (including ~/.zshrc, settings.json, etc.).
 let raw = "";
 try {
   raw = fs.readFileSync(0, "utf8");
 } catch {
-  console.log(JSON.stringify({ decision: "allow" }));
   process.exit(0);
 }
 
-let format = "antigravity";
 try {
   const payload = JSON.parse(raw || "{}");
   const parsed = extractHookInput(payload);
-  format = parsed.format;
 
   if (
     !parsed.filePath ||
@@ -151,18 +159,16 @@ try {
     SKIP_PATH_RE.test(parsed.filePath) ||
     !IN_SCOPE_RE.test(parsed.filePath)
   ) {
-    console.log(JSON.stringify(allowResponse(format)));
     process.exit(0);
   }
 
-  const findings = scanText(parsed.text);
+  const findings = scanText(parsed.text, parsed.filePath);
   if (findings.length > 0) {
     const reason = `D2C Guard UI hygiene check flagged ${path.basename(parsed.filePath)}:\n- ${findings.join("\n- ")}`;
-    console.log(JSON.stringify(askResponse(format, reason)));
-    process.exit(0);
+    console.log(JSON.stringify(askResponse(parsed.format, reason)));
   }
 } catch {
-  // Fail open on unexpected input
+  // Fail open silently on unexpected input without overriding host permissions
 }
 
-console.log(JSON.stringify(allowResponse(format)));
+process.exit(0);

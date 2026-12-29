@@ -248,6 +248,42 @@ test("Hygiene hook fails open silently on invalid JSON", () => {
   assert.equal(runHookRaw("{not-json"), "");
 });
 
+// 7. CI parity & supply-chain safety checks
+test("CI pr-scope-check.yml stays in parity with scripts/lib/scope-rules.mjs", () => {
+  const wf = fs.readFileSync(
+    path.join(ROOT, "templates/github/workflows/pr-scope-check.yml"),
+    "utf8"
+  );
+  const sharedPatterns = [
+    String.raw`/(^|\/)(src\/)?components\/(ui|shared)\//.test(p)`,
+    String.raw`/(^|\/)(src\/)?styles\//.test(p)`,
+    String.raw`/(^|\/)(src\/app\/)?globals\.css$/.test(p)`,
+    String.raw`/(^|\/)(src\/)?app\/design-system\//.test(p)`,
+    String.raw`/(^|\/)(theme|tokens)\.(ts|tsx|js|jsx|css|json)$/i.test(p)`,
+    String.raw`/(^|\/)(src\/)?(features|pages|screens|views|routes)\//.test(p)`,
+    String.raw`/(^|\/)(src\/)?app\/.+\/page\.(tsx|jsx|ts|js)$/.test(p)`,
+    String.raw`/(^|\/)(src\/)?app\/page\.(tsx|jsx|ts|js)$/.test(p)`,
+    String.raw`/\b(close[sd]?|fix(e[sd])?|resolve[sd]?|refs?)\s+#\d+\b/i.test(body)`,
+    String.raw`/https:\/\/(www\.)?figma\.com\/(design|file)\//i.test(body)`,
+    String.raw`/(package-lock\.json|pnpm-lock\.yaml|yarn\.lock|bun\.lockb?)$/i`,
+  ];
+  for (const pattern of sharedPatterns) {
+    assert.ok(wf.includes(pattern), `Missing shared pattern in pr-scope-check.yml: ${pattern}`);
+  }
+});
+
+test("All template GitHub workflow actions are pinned to 40-char commit SHAs", () => {
+  const wfDir = path.join(ROOT, "templates/github/workflows");
+  for (const file of fs.readdirSync(wfDir).filter((f) => f.endsWith(".yml"))) {
+    const content = fs.readFileSync(path.join(wfDir, file), "utf8");
+    const usesMatches = [...content.matchAll(/uses:\s*([^\s#]+)/g)];
+    assert.ok(usesMatches.length > 0, `Expected at least one uses: in ${file}`);
+    for (const [, ref] of usesMatches) {
+      assert.match(ref, /@[0-9a-f]{40}$/, `Unpinned action in ${file}: ${ref}`);
+    }
+  }
+});
+
 console.log("");
 if (failures > 0) {
   console.error(`RESULT: ${failures} test(s) failed.`);

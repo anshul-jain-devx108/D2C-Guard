@@ -26,57 +26,35 @@ jobs:
             const pr = context.payload.pull_request;
             const labels = (pr.labels || []).map((l) => l.name.toLowerCase());
             const body = pr.body || "";
-            const signature = "<!-- shipguard-scope-check -->";
+            const signature = "<!-- d2c-guard-scope-check -->";
+            const isFork =
+              Boolean(pr.head?.repo?.full_name) &&
+              Boolean(pr.base?.repo?.full_name) &&
+              pr.head.repo.full_name !== pr.base.repo.full_name;
+            const canWrite = !isFork;
 
-            async function upsertComment(message) {
-              const comments = await github.paginate(github.rest.issues.listComments, {
-                owner: context.repo.owner,
-                repo: context.repo.repo,
-                issue_number: pr.number,
-                per_page: 100,
-              });
-              const existing = comments.find(
-                (c) => c.user?.login === "github-actions[bot]" && (c.body || "").includes(signature)
+            if (isFork) {
+              core.notice(
+                "Fork PR detected — skipping label and comment mutations (read-only token)."
               );
-              const fullBody = `${signature}\n${message}`;
-              if (!existing) {
-                await github.rest.issues.createComment({
+            }
+
+            async function safeAddLabels(list) {
+              if (!canWrite || list.length === 0) return;
+              try {
+                await github.rest.issues.addLabels({
                   owner: context.repo.owner,
                   repo: context.repo.repo,
                   issue_number: pr.number,
-                  body: fullBody,
+                  labels: list,
                 });
-              } else if (existing.body !== fullBody) {
-                await github.rest.issues.updateComment({
-                  owner: context.repo.owner,
-                  repo: context.repo.repo,
-                  comment_id: existing.id,
-                  body: fullBody,
-                });
+              } catch (err) {
+                core.warning(`Could not add labels [${list.join(", ")}]: ${err.message}`);
               }
             }
 
-            async function clearComment() {
-              const comments = await github.paginate(github.rest.issues.listComments, {
-                owner: context.repo.owner,
-                repo: context.repo.repo,
-                issue_number: pr.number,
-                per_page: 100,
-              });
-              const existing = comments.find(
-                (c) => c.user?.login === "github-actions[bot]" && (c.body || "").includes(signature)
-              );
-              if (existing) {
-                await github.rest.issues.deleteComment({
-                  owner: context.repo.owner,
-                  repo: context.repo.repo,
-                  comment_id: existing.id,
-                });
-              }
-            }
-
-            async function removeLabelIfPresent(name) {
-              if (!labels.includes(name)) return;
+            async function safeRemoveLabel(name) {
+              if (!canWrite || !labels.includes(name)) return;
               try {
                 await github.rest.issues.removeLabel({
                   owner: context.repo.owner,
@@ -87,26 +65,81 @@ jobs:
               } catch {}
             }
 
-            // 1. Issue / Ticket Gate
+            async function upsertComment(message) {
+              if (!canWrite) return;
+              try {
+                const comments = await github.paginate(github.rest.issues.listComments, {
+                  owner: context.repo.owner,
+                  repo: context.repo.repo,
+                  issue_number: pr.number,
+                  per_page: 100,
+                });
+                const existing = comments.find(
+                  (c) =>
+                    c.user?.login === "github-actions[bot]" &&
+                    (c.body || "").includes(signature)
+                );
+                const fullBody = `${signature}\n${message}`;
+                if (!existing) {
+                  await github.rest.issues.createComment({
+                    owner: context.repo.owner,
+                    repo: context.repo.repo,
+                    issue_number: pr.number,
+                    body: fullBody,
+                  });
+                } else if (existing.body !== fullBody) {
+                  await github.rest.issues.updateComment({
+                    owner: context.repo.owner,
+                    repo: context.repo.repo,
+                    comment_id: existing.id,
+                    body: fullBody,
+                  });
+                }
+              } catch (err) {
+                core.warning(`Could not post/update comment: ${err.message}`);
+              }
+            }
+
+            async function clearComment() {
+              if (!canWrite) return;
+              try {
+                const comments = await github.paginate(github.rest.issues.listComments, {
+                  owner: context.repo.owner,
+                  repo: context.repo.repo,
+                  issue_number: pr.number,
+                  per_page: 100,
+                });
+                const existing = comments.find(
+                  (c) =>
+                    c.user?.login === "github-actions[bot]" &&
+                    (c.body || "").includes(signature)
+                );
+                if (existing) {
+                  await github.rest.issues.deleteComment({
+                    owner: context.repo.owner,
+                    repo: context.repo.repo,
+                    comment_id: existing.id,
+                  });
+                }
+              } catch {}
+            }
+
+            // 1. Strict Issue / Ticket Gate (rejects casual mentions like "step #2")
             const hasLinkedIssue =
-              /(close[sd]?|fix(e[sd])?|resolve[sd]?|refs?)\s+#\d+/i.test(body) ||
-              /#\d+/.test(body) ||
-              /https?:\/\/([^\s/]+\.)?(atlassian\.net\/browse\/|linear\.app\/)/i.test(body);
+              /\b(close[sd]?|fix(e[sd])?|resolve[sd]?|refs?)\s+#\d+\b/i.test(body) ||
+              /https?:\/\/([^\s/]+\.)?(atlassian\.net\/browse\/[A-Z]+-\d+|linear\.app\/[^\s/]+\/issue\/[A-Z]+-\d+)/i.test(
+                body
+              );
 
             if (!hasLinkedIssue) {
-              await github.rest.issues.addLabels({
-                owner: context.repo.owner,
-                repo: context.repo.repo,
-                issue_number: pr.number,
-                labels: ["needs-issue"],
-              });
+              await safeAddLabels(["needs-issue"]);
               await upsertComment(
-                "### ShipGuard Check Failed — Missing Issue Link\n\nAdd `Closes #<number>` (or `Refs #<number>` for a lower stacked PR) or a Jira/Linear URL to the PR description."
+                "### D2C Guard Check Failed — Missing Issue Link\n\nAdd `Closes #<number>` (or `Refs #<number>` for a lower stacked PR) or a Jira/Linear ticket URL to the PR description."
               );
               core.setFailed("No linked issue/ticket found in PR description.");
               return;
             }
-            await removeLabelIfPresent("needs-issue");
+            await safeRemoveLabel("needs-issue");
 
             if (labels.includes("allow-mixed-scope")) {
               await clearComment();
@@ -127,20 +160,17 @@ jobs:
             for (const file of files) {
               const p = file.filename;
               const isDesign =
-                p.startsWith("src/components/ui/") ||
-                p.startsWith("src/components/shared/") ||
-                p.startsWith("src/styles/") ||
-                p === "src/app/globals.css" ||
-                p.startsWith("src/app/design-system/") ||
+                /(^|\/)(src\/)?components\/(ui|shared)\//.test(p) ||
+                /(^|\/)(src\/)?styles\//.test(p) ||
+                /(^|\/)(src\/app\/)?globals\.css$/.test(p) ||
+                /(^|\/)(src\/)?app\/design-system\//.test(p) ||
                 /(^|\/)(theme|tokens)\.(ts|tsx|js|jsx|css|json)$/i.test(p);
 
               const isScreen =
-                p.startsWith("src/features/") ||
-                p.startsWith("src/pages/") ||
-                (p.startsWith("src/app/") &&
-                  p.endsWith("/page.tsx") &&
-                  !p.startsWith("src/app/design-system/")) ||
-                p === "src/app/page.tsx";
+                !isDesign &&
+                (/(^|\/)(src\/)?(features|pages|screens|views|routes)\//.test(p) ||
+                  /(^|\/)(src\/)?app\/.+\/page\.(tsx|jsx|ts|js)$/.test(p) ||
+                  /(^|\/)(src\/)?app\/page\.(tsx|jsx|ts|js)$/.test(p));
 
               if (isDesign) designFiles.push(p);
               if (isScreen) screenFiles.push(p);
@@ -150,26 +180,21 @@ jobs:
             if (designFiles.length > 0 || screenFiles.length > 0) {
               const hasFigmaLink = /https:\/\/(www\.)?figma\.com\/(design|file)\//i.test(body);
               if (!hasFigmaLink) {
-                await github.rest.issues.addLabels({
-                  owner: context.repo.owner,
-                  repo: context.repo.repo,
-                  issue_number: pr.number,
-                  labels: ["missing-figma"],
-                });
+                await safeAddLabels(["missing-figma"]);
                 await upsertComment(
-                  "### ShipGuard Check Failed — Missing Figma Link\n\nAdd the exact Figma URL (`https://www.figma.com/design/...`) to this frontend PR description."
+                  "### D2C Guard Check Failed — Missing Figma Link\n\nAdd the exact Figma URL (`https://www.figma.com/design/...`) to this frontend PR description."
                 );
                 core.setFailed("No Figma design link found in frontend PR description.");
                 return;
               }
-              await removeLabelIfPresent("missing-figma");
+              await safeRemoveLabel("missing-figma");
             }
 
             // 3. Strict Layer Separation
             if (designFiles.length > 0 && screenFiles.length > 0) {
               await upsertComment(
                 [
-                  "### ShipGuard Check Failed — Mixed Design & Screen Changes",
+                  "### D2C Guard Check Failed — Mixed Design & Screen Changes",
                   "",
                   "Split this PR into a clean 2-stage stack:",
                   "1. **Design PR** (`ds/feat-<name>` or `ds/fix-<name>`, use `Refs #<issue>`):",
@@ -186,14 +211,14 @@ jobs:
             const title = (pr.title || "").trim();
             if (designFiles.length > 0 && !/^(feat|fix)\((ds|ui)\): .+/.test(title)) {
               await upsertComment(
-                `### ShipGuard Check Failed — Invalid Design PR Title\n\nExpected prefix \`feat(ds): \`, \`fix(ds): \`, \`feat(ui): \`, or \`fix(ui): \`. Got: \`${title}\``
+                `### D2C Guard Check Failed — Invalid Design PR Title\n\nExpected prefix \`feat(ds): \`, \`fix(ds): \`, \`feat(ui): \`, or \`fix(ui): \`. Got: \`${title}\``
               );
               core.setFailed(`Invalid Design PR title prefix: "${title}"`);
               return;
             }
             if (screenFiles.length > 0 && !/^(feat|fix)(\([a-z0-9-]+\))?: .+/.test(title)) {
               await upsertComment(
-                `### ShipGuard Check Failed — Invalid Screen PR Title\n\nExpected prefix \`feat(<screen>): \` or \`fix(<screen>): \`. Got: \`${title}\``
+                `### D2C Guard Check Failed — Invalid Screen PR Title\n\nExpected prefix \`feat(<screen>): \` or \`fix(<screen>): \`. Got: \`${title}\``
               );
               core.setFailed(`Invalid Screen PR title prefix: "${title}"`);
               return;
@@ -217,15 +242,7 @@ jobs:
               );
             }
 
-            if (labelsToAdd.length > 0) {
-              await github.rest.issues.addLabels({
-                owner: context.repo.owner,
-                repo: context.repo.repo,
-                issue_number: pr.number,
-                labels: labelsToAdd,
-              });
-            }
-
+            await safeAddLabels(labelsToAdd);
             await clearComment();
             core.info(
               `Passed (design: ${designFiles.length}, screen: ${screenFiles.length}, lines: ${changedLines}, labels: [${labelsToAdd.join(", ")}]).`

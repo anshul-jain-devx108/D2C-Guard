@@ -1,0 +1,17 @@
+{
+  "description": "D2C Guard PreToolUse UI hygiene hook for Claude Code",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/scripts/check-ui-hygiene.mjs\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

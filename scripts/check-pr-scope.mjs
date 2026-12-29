@@ -1,8 +1,11 @@
 #!/usr/bin/env node
 import { execFileSync } from "node:child_process";
-
-const MAX_LINES = 400;
-const LOCKFILE_RE = /(package-lock\.json|pnpm-lock\.yaml|yarn\.lock|bun\.lockb?)$/i;
+import {
+  MAX_PR_LINES,
+  isDesignFile,
+  isLockfile,
+  isScreenFile,
+} from "./lib/scope-rules.mjs";
 
 function parseArgs(argv) {
   let base = "dev";
@@ -16,28 +19,6 @@ function git(args) {
   return execFileSync("git", args, { encoding: "utf8" }).trim();
 }
 
-function isDesignFile(p) {
-  return (
-    p.startsWith("src/components/ui/") ||
-    p.startsWith("src/components/shared/") ||
-    p.startsWith("src/styles/") ||
-    p === "src/app/globals.css" ||
-    p.startsWith("src/app/design-system/") ||
-    /(^|\/)(theme|tokens)\.(ts|tsx|js|jsx|css|json)$/i.test(p)
-  );
-}
-
-function isScreenFile(p) {
-  return (
-    p.startsWith("src/features/") ||
-    p.startsWith("src/pages/") ||
-    (p.startsWith("src/app/") &&
-      p.endsWith("/page.tsx") &&
-      !p.startsWith("src/app/design-system/")) ||
-    p === "src/app/page.tsx"
-  );
-}
-
 const { base } = parseArgs(process.argv.slice(2));
 const branch = git(["branch", "--show-current"]);
 const filesOutput = git(["diff", "--name-only", `${base}...HEAD`]);
@@ -49,7 +30,15 @@ const screenFiles = files.filter(isScreenFile);
 let failed = false;
 
 console.log(`Branch: ${branch} (base: ${base})`);
-console.log(`Changed files: ${files.length} (design: ${designFiles.length}, screen: ${screenFiles.length})`);
+console.log(
+  `Changed files: ${files.length} (design: ${designFiles.length}, screen: ${screenFiles.length})`
+);
+
+if (files.length > 0 && designFiles.length === 0 && screenFiles.length === 0) {
+  console.warn(
+    "\nWARN: No files matched known Design System or Feature Screen paths (src/components/ui|shared, src/features|pages|screens|views|routes, src/app/**/page.*). Confirm this is an infra/docs PR or customize scripts/lib/scope-rules.mjs."
+  );
+}
 
 if (designFiles.length > 0 && screenFiles.length > 0) {
   console.error("\nFAIL: Mixed Design System and Feature Screen changes detected!");
@@ -63,14 +52,18 @@ if (designFiles.length > 0 && screenFiles.length > 0) {
 
 if (designFiles.length > 0 && screenFiles.length === 0) {
   if (!/^ds\/(feat|fix)-/.test(branch)) {
-    console.error(`\nFAIL: Design-only branch should start with 'ds/feat-' or 'ds/fix-'. Got: '${branch}'`);
+    console.error(
+      `\nFAIL: Design-only branch should start with 'ds/feat-' or 'ds/fix-'. Got: '${branch}'`
+    );
     failed = true;
   }
 }
 
 if (screenFiles.length > 0 && designFiles.length === 0) {
   if (!/^(feat|fix)\//.test(branch)) {
-    console.error(`\nFAIL: Screen-only branch should start with 'feat/' or 'fix/'. Got: '${branch}'`);
+    console.error(
+      `\nFAIL: Screen-only branch should start with 'feat/' or 'fix/'. Got: '${branch}'`
+    );
     failed = true;
   }
 }
@@ -80,13 +73,15 @@ let changedLines = 0;
 for (const line of numstat.split(/\r?\n/)) {
   if (!line) continue;
   const [add, del, file] = line.split("\t");
-  if (!file || LOCKFILE_RE.test(file)) continue;
+  if (!file || isLockfile(file)) continue;
   changedLines += (Number(add) || 0) + (Number(del) || 0);
 }
 
 console.log(`Changed lines (excluding lockfiles): ${changedLines}`);
-if (changedLines > MAX_LINES) {
-  console.warn(`WARN: Large PR (${changedLines} > ${MAX_LINES} lines). Consider splitting for faster review.`);
+if (changedLines > MAX_PR_LINES) {
+  console.warn(
+    `WARN: Large PR (${changedLines} > ${MAX_PR_LINES} lines). Consider splitting for faster review.`
+  );
 }
 
 if (failed) process.exit(1);

@@ -83,15 +83,7 @@ node /path/to/D2C-Guard/scripts/init-guard.mjs \
 
 ---
 
-## Branching & PR Flow
-
-```text
-working branch (cut from latest dev)
-   ──► rebase origin/dev before PR
-   ──► PR → dev  (all feat / fix / ds PRs)
-   ──► test      (QA / staging)
-   ──► main      (production only)
-```
+## Scope & PR Matrix
 
 | Layer | Type | Branch | PR Prefix | Auto-Labels |
 | --- | --- | --- | --- | --- |

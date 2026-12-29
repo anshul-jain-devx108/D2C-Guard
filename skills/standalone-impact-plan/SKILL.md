@@ -14,6 +14,9 @@ Ensure **shared understanding** across user, designer, developer, and stakeholde
 - **Value Loop:** What value goes out to users, and what value comes back to the product/business?
 - **Measurable Success:** A concrete, trackable metric or event (e.g., *X signups, task completion rate, reduced errors*) — never vague goals like *"make it successful"*.
 - **Realistic Constraints:** Time, budget, people, and tech stack — **feasibility** (*can we build it?*) and **viability** (*can we maintain and grow it?*).
+- **Specific Audience & Differentiation:** Define the *exact* target user + the compelling pain/experience that makes them care, and note **direct competitors & indirect substitutes** so essentials stay on par while differentiators stand out.
+- **Content Ownership (Not Just Specs):** Confirm where real data, copy, metrics, images, and media come from, who creates them, and who approves them (never leave placeholders ambiguous).
+- **Align Mental Models — Write It Down:** Different roles picture different results even when everyone says *"agreed"*. Capture agreed decisions concisely in the Issue/plan so every human and agent shares the exact same picture (*lean = meaningful docs, not zero docs*).
 
 Prioritize every proposed feature on **Importance × Feasibility/Viability**:
 - **High × High (*Include or Die*):** Invest most UX/design/engineering craft here.

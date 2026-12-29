@@ -57,7 +57,16 @@ Always present **2–3 curated, accessible theme options** and let the developer
 - **Split complex flows:** Break massive forms into focused multi-step wizards rather than one overwhelming page.
 - **Keep essentials visible:** Limit *competing* and *low-frequency* choices — never bury high-frequency actions behind deep menus.
 
-## 7. Web Kit Build Order (Lock Before Screens)
+## 7. Gestalt Principles (Visual Grouping & Hierarchy)
+*Users automatically perceive visual elements as organized groups — use this instead of extra borders or filler text.*
+- **Proximity:** Keep related elements closer together than unrelated ones (e.g., label closer to its input than to the next field). Prefer **whitespace before adding borders**.
+- **Similarity:** Give elements with the same role/action the same visual style; never style non-clickable text like a link or disabled controls like active ones.
+- **Common Region:** Use cards, panels, and surface fills sparingly to group distinct sections without creating boxed-in clutter.
+- **Figure–Ground:** Clearly separate foreground focus (modals, drawers, popovers) from the background using overlays and strong Light/Dark surface contrast.
+- **Continuity:** Align form labels, table columns, and steppers along consistent horizontal and vertical axes so the eye scans effortlessly.
+- **Closure:** Use clean, minimal icons, accurate skeleton loaders, and partial card peeks in horizontal scroll areas to imply structure without heavy chrome.
+
+## 8. Web Kit Build Order (Lock Before Screens)
 1. **Brand & Theme Choice** → developer/designer selects palette, fonts, and icon pack.
 2. **Tokens & Variables** → Light + Dark semantic tokens in Figma and CSS.
 3. **Core Primitives** → Button, Input, Select, Checkbox/Switch, Badge, Card, Alert, Dialog, Popover, Table, Tabs, ToggleGroup, Skeleton, Empty state.

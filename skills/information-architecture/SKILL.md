@@ -49,3 +49,11 @@ Pick the ordering scheme that fits the content:
 - **Process Order** — step-by-step guides, wizards, workflows.
 
 **Mirror IA in routes & files:** Keep URLs, folder names, route slugs, and asset paths aligned 1:1 with user-facing labels using clean `kebab-case` (e.g., `/services/workers-compensation`), improving both maintainability and SEO.
+
+## 7. Navigation Architecture & Validation
+- **Primary vs. Secondary:** Put core user tasks/offerings in **Primary** nav; tuck trust & utility items (`About`, `Contact`, `Legal`, `Help`) in **Secondary** nav/footer so they don't compete. *(Relative to domain — e.g., `FAQ` becomes Primary if answering questions is the top reason users visit.)*
+- **Global vs. Local:** **Global** nav persists on every page (users often land on deep pages, not Home); **Local** nav appears only inside a section/category to reduce cognitive load.
+- **Role & Auth-State Nav (Plan Up Front):** Map navigation separately for every state (`logged-out` vs `logged-in`, roles, tiers) *before* designing. Logged-out users need value/proof; logged-in users need only their accessible tasks.
+- **Trunk Test (Every Deep Page):** Dropped onto any random page, a user must immediately answer: **(1) Where am I?** · **(2) How did I get here?** · **(3) What can I do here?** · **(4) Where can I go next?**
+- **Direct Paths to Value & Scent:** Surface highest-frequency/highest-value paths prominently in primary nav, and keep labels matching user expectations at every drill-down so information scent never drops.
+- **Clear Affordances Over Novelty:** *"If it's a button, make it look like a button."* Reuse proven patterns (tabs, modals, OS conventions) — don't be different just to be different; only deviate when it's measurably better.

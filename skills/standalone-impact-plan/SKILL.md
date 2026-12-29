@@ -21,6 +21,7 @@ Ensure **shared understanding** across user, designer, developer, and stakeholde
 - **Generate Requirements (Don't Just Take Orders):** Requirements are *needs & questions* — **not** pre-baked features. Separate **(1) what users say they need** *(verify — people mispredict behavior)*, **(2) what they actually need** *(root cause, not symptom)*, and **(3) what they don't know they need** *(focus on the desired **outcome**, not the tool — "a ¼-inch hole, not a ¼-inch drill")*. Remember: convenience beats best practice, so design the path of least resistance.
 - **Content Ownership (Not Just Specs):** Confirm where real data, copy, metrics, images, and media come from, who creates them, and who approves them (never leave placeholders ambiguous).
 - **Align Mental Models — Write It Down:** Different roles picture different results even when everyone says *"agreed"*. Capture agreed scope, **shared naming** (so everyone calls the same flow by the same name), and **explicit approvals** concisely in the Issue/plan — anything not written down is out of scope (*lean = meaningful docs, not zero docs; eliminates excuses and scope creep*).
+- **Silence Equals Agreement (Speak Up Early):** Never stay quiet about missing edge cases, eligibility rules, contradictions, or unrealistic scope. Flag any risk, impossibility, or ambiguity explicitly under **Open Questions** *before* designing or coding.
 
 Prioritize every proposed feature on **Importance × Feasibility/Viability**:
 - **High × High (*Include or Die*):** Invest most UX/design/engineering craft here.

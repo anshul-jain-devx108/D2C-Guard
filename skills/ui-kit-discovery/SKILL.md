@@ -3,7 +3,7 @@ name: ui-kit-discovery
 description: Discover and correctly implement existing UI Kit components using centralized design tokens, supported variants/props, accessibility, and responsive guidelines. Never invent duplicate components or modify core UI Kit primitives without authorization.
 ---
 
-# UI Kit Discovery & Component Usage (ShipGuard)
+# UI Kit Discovery & Component Usage (D2C Guard)
 
 Use this skill whenever building or updating any UI in React, Next.js, or Storybook across Claude Code, Cursor, Codex, or Antigravity.
 

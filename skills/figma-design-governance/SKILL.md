@@ -3,7 +3,7 @@ name: figma-design-governance
 description: Enforce Figma-First design approval before coding, locked project UI Kit consistency, and non-destructive Figma versioning with side-by-side comparison before removing older versions. Use whenever creating a feature request, designing or updating a Figma component/screen, or starting frontend UI implementation.
 ---
 
-# Figma Design Governance (ShipGuard)
+# Figma Design Governance (D2C Guard)
 
 Keep Figma and code consistent across all agents and developers with zero accidental overwrites or UI drift.
 

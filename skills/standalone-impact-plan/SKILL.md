@@ -3,7 +3,7 @@ name: standalone-impact-plan
 description: Create small, standalone, independent execution plans for any feature request or bugfix with explicit impact analysis, breaking-change assessment, root-cause fixes (zero jugaad, zero hardcoding), strict scope lock, and verification steps. Use before implementing any feature request, refactor, or bugfix.
 ---
 
-# Standalone Impact Plan (ShipGuard)
+# Standalone Impact Plan (D2C Guard)
 
 Before writing code for **any** feature request or bugfix, draft a small, self-contained plan so there are zero hidden side effects, zero breaking surprises, and zero quick hacks.
 

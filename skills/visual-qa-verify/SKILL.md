@@ -3,7 +3,7 @@ name: visual-qa-verify
 description: Verify frontend screens and UI components on localhost using Playwright (Light + Dark + interactive states), check zero console errors and overflow, and compare screenshots side-by-side against Figma before opening or merging a PR.
 ---
 
-# Visual QA & Figma Comparison (ShipGuard)
+# Visual QA & Figma Comparison (D2C Guard)
 
 Use this skill after implementing any Design System component or Feature Screen, **before** pushing or asking the developer to merge.
 
@@ -14,7 +14,7 @@ Run the project's full static verification:
 - Production build (e.g. `npm run build`)
 - UI hygiene scan:
   ```bash
-  node "$env:USERPROFILE\.gemini\config\plugins\shipguard\scripts\check-ui-hygiene.mjs" --dir src
+  node "$env:USERPROFILE\.gemini\config\plugins\d2c-guard\scripts\check-ui-hygiene.mjs" --dir src
   ```
 
 ## 2. Capture Localhost Screenshots with Playwright

@@ -1,6 +1,6 @@
 # <Project Name>
 
-Frontend repository governed by **ShipGuard** (Figma-First, Issue-First, Design System vs. Feature Screen separation).
+Frontend repository governed by **D2C Guard** (Figma-First, Issue-First, Design System vs. Feature Screen separation).
 
 ## Getting Started
 

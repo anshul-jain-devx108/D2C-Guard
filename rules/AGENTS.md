@@ -1,4 +1,4 @@
-# ShipGuard — Frontend GitHub & Multi-Agent Rules (Always Active)
+# D2C Guard — Frontend GitHub & Multi-Agent Rules (Always Active)
 
 Apply these best practices on every frontend repository so multiple developers and AI agents can work in parallel without mixing concerns or losing traceability:
 

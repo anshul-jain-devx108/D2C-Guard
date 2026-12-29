@@ -8,10 +8,10 @@
 
 *One Issue. One Layer. One PR. Zero Drift.*
 
-[![Version](https://img.shields.io/badge/version-2.0.0-DF9332?style=flat-square&labelColor=16181D)](https://github.com/anshul-jain-devx108/D2C-Guard)
+[![Version](https://img.shields.io/badge/version-2.1.0-DF9332?style=flat-square&labelColor=16181D)](https://github.com/anshul-jain-devx108/D2C-Guard)
 [![License: MIT](https://img.shields.io/badge/license-MIT-22A05A?style=flat-square&labelColor=16181D)](LICENSE)
 [![Harnesses](https://img.shields.io/badge/works_with-Antigravity%20|%20Claude%20|%20Cursor%20|%20Codex-3B82F6?style=flat-square&labelColor=16181D)](#install)
-[![Self Tests](https://img.shields.io/badge/self--tests-42%2F42_passing-22A05A?style=flat-square&labelColor=16181D)](#self-tests)
+[![Self Tests](https://img.shields.io/badge/tests-34%2F34_passing-22A05A?style=flat-square&labelColor=16181D)](#self-tests)
 
 </div>
 
@@ -59,17 +59,24 @@ npm run check:companions
 git clone https://github.com/anshul-jain-devx108/D2C-Guard.git "$env:USERPROFILE\.gemini\config\plugins\d2c-guard"
 ```
 
+### Claude Code
 ```bash
-git clone https://github.com/anshul-jain-devx108/D2C-Guard.git ~/.gemini/config/plugins/d2c-guard
+claude plugin marketplace add anshul-jain-devx108/D2C-Guard
+claude plugin install d2c-guard
 ```
+Ships `.claude-plugin/marketplace.json`, `.claude-plugin/plugin.json`, and `hooks/hooks.json` (`Write|Edit` matcher with `${CLAUDE_PLUGIN_ROOT}` and Claude Code `hookSpecificOutput` format).
 
-### Claude Code · Cursor · Codex
-Native manifests included out of the box:
-- `.claude-plugin/plugin.json`
+### Cursor · Codex
+Native manifests included:
 - `.cursor-plugin/plugin.json`
 - `.codex-plugin/plugin.json`
 
-### Bootstrap Any Frontend Repo (1 Command)
+### Modular Adoption (Optional)
+- **Zero network calls / zero telemetry:** all scripts run strictly locally using Node built-ins.
+- **Standalone CI option:** if your team already uses another UI/UX tool or a different branching model, you can adopt **only** `templates/github/workflows/pr-scope-check.yml` and the PR/Issue templates without installing the full plugin.
+
+### Bootstrap Any Frontend Repository (1 Command)
+From the root of your target frontend repo:
 ```bash
 node /path/to/D2C-Guard/scripts/init-guard.mjs \
   --owner @your-handle \
@@ -83,15 +90,7 @@ node /path/to/D2C-Guard/scripts/init-guard.mjs \
 
 ---
 
-## Branching & PR Flow
-
-```text
-working branch (cut from latest dev)
-   ──► rebase origin/dev before PR
-   ──► PR → dev  (all feat / fix / ds PRs)
-   ──► test      (QA / staging)
-   ──► main      (production only)
-```
+## Scope & PR Matrix
 
 | Layer | Type | Branch | PR Prefix | Auto-Labels |
 | --- | --- | --- | --- | --- |
@@ -103,13 +102,14 @@ working branch (cut from latest dev)
 
 ---
 
-## What's Inside
+## What's Included
 
-- **8 Skills** — `frontend-pr-guard` · `setup-github-guide` · `standalone-impact-plan` · `ui-ux-brand-foundation` · `ui-kit-discovery` · `figma-design-governance` · `figma-code-sync` · `visual-qa-verify`
-- **4 Reviewer Subagents** — `pr-scope-reviewer` · `visual-qa-reviewer` · `design-drift-auditor` · `merge-request-reviewer`
-- **1 Live Hook** — `hooks.json` (`ui-hygiene-check` on `write_file | edit_file`)
-- **6 Scripts** — `init-guard.mjs` · `check-companions.mjs` · `check-pr-scope.mjs` · `check-ui-hygiene.mjs` · `check-design-drift.mjs` · `self-test.mjs`
-- **Ready-to-Use Templates** — `.github/` workflows & agent-plan issue templates · `CODEOWNERS` · `tokens.json` · `stylelintrc.json` · `COMPONENT_DOC_TEMPLATE.md` · `CONTRIBUTING.md`
+- **9 Skills:** `frontend-pr-guard` · `setup-github-guide` · `standalone-impact-plan` · `ui-ux-brand-foundation` · `ui-kit-discovery` · `typography-standards` · `figma-design-governance` · `figma-code-sync` · `visual-qa-verify`
+- **5 Reviewer Subagents:** `ux-critique-reviewer` · `pr-scope-reviewer` · `visual-qa-reviewer` · `design-drift-auditor` · `merge-request-reviewer`
+- **Live Hooks (Dual-Format):** `hooks/hooks.json` (Claude Code `Write|Edit`) + `hooks.json` (Antigravity `write_file|edit_file`) → `scripts/check-ui-hygiene.mjs` (flags 3/4/6/8-digit `#hex`, `rgb()`/`hsl()`, manual `dark:` overrides, hardcoded `MOCK_`/`DUMMY_` arrays, including `.css` files; fails open on unexpected input)
+- **Shared Rules Module:** `scripts/lib/scope-rules.mjs` (single source of truth for layer classification, issue/Figma link checks, and lockfile filtering)
+- **6 Scripts:** `init-guard.mjs` · `check-companions.mjs` · `check-pr-scope.mjs` · `check-ui-hygiene.mjs` · `check-design-drift.mjs` · `self-test.mjs`
+- **Templates:** `.github/` (3 agent-plan issue templates, `config.yml`, PR template, `CODEOWNERS`, `pr-scope-check.yml`, `issue-figma-check.yml`, `visual-regression.yml`) · `design-system/` (`tokens.json`, `COMPONENT_DOC_TEMPLATE.md`) · `lint/stylelintrc.json` · `repo/` (`CONTRIBUTING.md`, `README.md`)
 
 ---
 

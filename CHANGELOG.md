@@ -14,6 +14,7 @@ All notable changes to **D2C Guard** are documented in this file.
 - **Broader file support:** `check-ui-hygiene.mjs` now scans `.scss`, `.sass`, `.less`, `.vue`, and `.svelte` alongside `.ts`/`.tsx`/`.js`/`.jsx`/`.css` (43/43 passing).
 
 ### Added & Improved
+- Added **`vercel-react-best-practices`** as a required companion dependency in `scripts/check-companions.mjs`, `rules/AGENTS.md`, and `README.md`.
 - Added 3 deterministic anti-pattern checks to `check-ui-hygiene.mjs` (`transition-all`/`transition: all`, blocked `onPaste`, disabled pinch-to-zoom), a compact Web Interface Code Checklist in `visual-qa-verify`, and ellipsis/NBSP polish in `typography-standards` (44/44 passing).
 - Added optional **`d2c-guard.config.json`** (`scripts/lib/config.mjs` + `templates/d2c-guard.config.json`) for custom branches, `maxPrLines`, optional gates, paths, `hygiene.ignorePaths`, and `hygiene.allowHex` (wired into `check-ui-hygiene.mjs`).
 - Added `information-architecture` skill and `ux-critique-reviewer` subagent.

@@ -47,6 +47,7 @@ Plan (Issue) ──► IA & UX ──► Figma Approval ──► Tokens Only �
 | **`figma`** | Source of truth for UI, tokens & frames | **Required** |
 | **`github`** | Issues, labels, PRs & CI guardrails | **Required** |
 | **`playwright`** | Localhost Light/Dark visual QA vs. Figma | **Required** |
+| **`vercel-react-best-practices`** | React/Next.js performance skill (`npx skills add vercel-labs/agent-skills --skill vercel-react-best-practices`) | **Required** |
 
 ```bash
 npm run check:companions

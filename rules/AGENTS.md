@@ -2,11 +2,12 @@
 
 Apply these best practices on every frontend repository so multiple developers and AI agents can work in parallel without mixing concerns or losing traceability:
 
-0. **Mandatory Companion Tools (`figma`, `github`, `playwright` — ALL REQUIRED):**
+0. **Mandatory Companion Tools (`figma`, `github`, `playwright`, `vercel-react-best-practices` — ALL REQUIRED):**
    - **Figma MCP (`figma`):** **REQUIRED** for all frontend design and code tasks.
    - **GitHub MCP (`github`):** **REQUIRED** for Issue-First planning, labels, PRs, and CI guardrails.
    - **Playwright integration / MCP (`playwright`):** **REQUIRED** for localhost testing and Light/Dark visual QA vs. Figma before every PR.
-   - Run `scripts/check-companions.mjs` when setting up a repo or machine. If any of the 3 is missing, stop and ask the user to install/enable it before proceeding.
+   - **Vercel React Best Practices (`vercel-react-best-practices`):** **REQUIRED** companion skill (`npx skills add vercel-labs/agent-skills --skill vercel-react-best-practices`) for React/Next.js performance, bundle, and rendering standards.
+   - Run `scripts/check-companions.mjs` when setting up a repo or machine. If any of the 4 is missing, stop and ask the user to install/enable it before proceeding.
 
 1. **Issue-First as Plan (No Issue → No Code / No PR):**
    - Treat every GitHub Issue as a **self-contained execution plan** (scope lock, exact allowed/forbidden files, Figma link, API contract or repro steps, open questions, and definition of done).

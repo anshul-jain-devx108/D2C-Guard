@@ -16,13 +16,18 @@ Never jump straight into Figma frames or CSS tokens without understanding the pr
 
 ## 2. Color & Theme Picker (Never Invent Colors Silently)
 Always present **2–3 curated, accessible theme options** and let the developer/designer pick before locking variables:
-- Define **semantic roles** (never random one-off hex codes):
+- **60 / 30 / 10 as a hierarchy heuristic** (not a rigid math rule): ~60% neutral canvas, ~30% structural surfaces/text/borders, ~10% brand accent. Dashboards, multi-state UI, and charts legitimately need extra semantic/categorical colors — every extra hue must carry clear meaning.
+- **Build 100–900 shade scales (prefer OKLCH):** Generate perceptually uniform light→dark ramps for your brand, neutral, and system colors (`50–100` subtle tints/badges, `200–400` borders/disabled, `500` base, `600–700` hover/text, `800–900` deep contrast).
+- **Use tinted grays (never flat pure gray):** Nudge your neutral scale slightly toward your brand tone — **cool grays** (blue/cyan tint) for crisp tech/enterprise UI, **warm grays** (yellow/sand tint) for human/editorial/luxury feel.
+- **Domain color associations:** Match hues intentionally (e.g., blue = trust/finance, green = ecology/success, red = urgent/medical/error, amber = caution/warning) while keeping **system colors** (`success`, `warning`, `destructive`, `info`) balanced in brightness/saturation across the palette.
+- **Subtle, natural gradients (optional):** Use a few close shades of the same/neighboring hue, avoid 100% saturation, and place lighter tones at the top/top-left (`120°–135°`) for realistic lighting on small surfaces.
+- **Define semantic token layers** (Primitives → Semantics → Components; never raw one-off hex codes):
   - `background`, `card` / `surface`, `popover`, `border`, `input`
   - `foreground`, `muted-foreground`
   - `primary` / `primary-foreground`, `accent` / `accent-foreground`
   - `success`, `warning`, `destructive`, `info`
   - `chart-1..5` (only if the product needs data visualizations)
-- **Show both Light and Dark mode** contrast pairs (aim for WCAG AA ≥ 4.5:1 for body text).
+- **Show both Light and Dark mode** contrast pairs (aim for WCAG AA ≥ 4.5:1 for body text, ≥ 3:1 for large text/UI).
 - **No gray text on colored backgrounds:** Use a darker/higher-contrast **solid** shade of the same background hue (never generic gray or text `opacity`) so text stays crisp and harmonious.
 - Once picked, lock them as Figma Variables + CSS semantic tokens inside the project's canonical UI Kit.
 

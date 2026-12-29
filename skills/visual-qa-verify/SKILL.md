@@ -42,6 +42,7 @@ Quick pass inspired by Vercel's Web Interface Guidelines (complementing `typogra
 - **Forms & Safety:** Meaningful `name`, `type`, `inputmode`, `autocomplete`; `spellCheck={false}` on emails/codes/usernames; clickable `<label>` (`htmlFor`); focus first error on submit; warn on unsaved navigation.
 - **Overflow & Perf:** `min-w-0` on flex children using `truncate`; explicit `width`/`height` on `<img>` (`loading="lazy"` below fold, `priority` above fold); virtualize large lists (`> 50` items); animate `transform`/`opacity` only.
 - **Dark Mode & Locale:** `color-scheme: dark` on `<html>` + explicit bg/color on native `<select>` (Windows dark mode); `overscroll-behavior: contain` in modals/drawers; `env(safe-area-inset-*)` on full-bleed mobile; `Intl.DateTimeFormat`/`Intl.NumberFormat` + guard SSR/client date hydration; `translate="no"` on brand/code tokens.
+- **Edge-Case Stress Test:** Check long strings, null/missing values, text expansion (i18n), slow loading, offline, and permission-limited states — nothing should clip, jump, or break.
 
 ## 5. Fix & Attach Evidence
 - Fix every in-scope visual mismatch and re-capture only the affected view.

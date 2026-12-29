@@ -66,7 +66,45 @@ Always present **2–3 curated, accessible theme options** and let the developer
 - **Continuity:** Align form labels, table columns, and steppers along consistent horizontal and vertical axes so the eye scans effortlessly.
 - **Closure:** Use clean, minimal icons, accurate skeleton loaders, and partial card peeks in horizontal scroll areas to imply structure without heavy chrome.
 
-## 8. Web Kit Build Order (Lock Before Screens)
+## 8. Aesthetic–Usability Effect
+*Users perceive visually appealing designs as easier to use and more trustworthy.*
+- **Craft over decoration:** Clean alignment, a tight type scale, consistent spacing, and cohesive icons elevate trust without clutter.
+- **Polish real details:** Ensure crisp hover/focus states, smooth micro-transitions, helpful empty states, and accurate skeleton loaders.
+- **Never hide broken UX behind polish:** Aesthetics can mask friction in casual reviews — always test core user journeys and interactive states end-to-end.
+
+## 9. Visual Hierarchy
+*Guide the eye intentionally so users know what to look at first, second, and third when scanning (F-pattern for tables/lists, Z-pattern for landing/hero views).*
+- **Size & Scale:** Larger elements lead (Page Title > Section Heading > Body > Meta/Caption; big KPI value > small label).
+- **Weight & Contrast:** Use bold/semibold + strong foreground contrast for primary info; mute secondary labels instead of making text unreadably tiny.
+- **Color Restraint:** Reserve your primary accent for the main action and critical status — if everything is highlighted, nothing stands out.
+- **Whitespace & Position:** Give key summaries and primary CTAs breathing room so they act like a spotlight.
+- **Squint Test:** Blur the screen visually — the page focus, **one primary action**, and distinct sections must still read clearly.
+
+## 10. Law of Prägnanz (Simplicity)
+*The brain interprets complex visuals in the simplest, most orderly way possible.*
+- **Simple geometry:** Favor crisp rectangles, circles, minimal icons, and straight alignment grids over ornate shapes.
+- **One idea per element:** Keep each card, alert, row, and button focused on one job — don't cram competing metrics, badges, and actions together.
+- **Cut non-essential ink:** Strip redundant borders, double dividers, decorative gradients, and filler subtitles that don't help the user act.
+
+## 11. Law of Similarity (Color, Size & Shape)
+*Elements that look alike are assumed to share the same role or behavior.*
+- **Color:** Same color = same status/role (reserve primary accent for clickable/primary actions, never decorative badges).
+- **Size:** Same size = equal hierarchy (keep peer headers, KPI labels, and sibling button heights consistent).
+- **Shape:** Same corner radius = same component type (pills for status/tags, rounded rectangles for buttons/inputs/cards, circles for avatars/icon buttons).
+- **Litmus test:** If two elements do *different* things, differentiate at least one of color/size/shape; if they do the *same* thing, match all three.
+
+## 12. Law of Proximity (Spacing Systems & Grids)
+*Use a systematic 4px/8px spacing scale and grid — never eyeball pixel gaps.*
+- **Inner vs. outer rule:** The gap **between** groups should be noticeably larger (**≥ 2×**) than the gap **within** a group:
+  - Micro (`4px` / `gap-1`): label ↔ input, icon ↔ text, KPI value ↔ delta
+  - Compact (`8–12px` / `gap-2`–`3`): sibling controls, chips, list items
+  - Section/Form (`16–20px` / `gap-4`–`5`): between fields, card padding
+  - Group separation (`24–32px` / `gap-6`–`8`): between sections, cards, header ↔ table
+  - Major blocks (`40–48px+` / `gap-10`–`12`): page-level vertical breaks
+- **Grid alignment:** Use a consistent responsive column grid (e.g., 12-col with `16px` mobile / `24px` desktop gutters), outer container margins, and aligned horizontal baselines across sibling cards.
+- **Borderless test:** If you removed every card border, related elements should still clearly group through spacing alone.
+
+## 13. Web Kit Build Order (Lock Before Screens)
 1. **Brand & Theme Choice** → developer/designer selects palette, fonts, and icon pack.
 2. **Tokens & Variables** → Light + Dark semantic tokens in Figma and CSS.
 3. **Core Primitives** → Button, Input, Select, Checkbox/Switch, Badge, Card, Alert, Dialog, Popover, Table, Tabs, ToggleGroup, Skeleton, Empty state.

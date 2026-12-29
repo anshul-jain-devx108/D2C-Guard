@@ -108,7 +108,7 @@ node /path/to/D2C-Guard/scripts/init-guard.mjs \
 | **`merge-request-reviewer`** | Final merge gate (CI, target branch, screenshots, rollback safety) |
 
 ### Guardrails, Scripts & Templates
-- **Dual-Format Live Hook:** `hooks/hooks.json` (Claude Code) + `hooks.json` (Antigravity) → `scripts/check-ui-hygiene.mjs` *(3/4/6/8-digit `#hex`, `rgb()`, `hsl()`, `.css`, `dark:` overrides, `MOCK_`/`DUMMY_` arrays; fails open)*
+- **Dual-Format Live Hook:** `hooks/hooks.json` (Claude Code) + `hooks.json` (Antigravity) → `scripts/check-ui-hygiene.mjs` *(3/4/6/8-digit `#hex`, `rgb()`, `hsl()`, `.css`, `dark:` overrides, `MOCK_`/`DUMMY_` arrays)* — **never returns `"allow"`**: exits silently (`0`, empty output) for clean, out-of-scope, or invalid-JSON inputs so host permission prompts stay intact; only returns `"ask"` on real hygiene findings.
 - **Shared Rules Module:** `scripts/lib/scope-rules.mjs` *(single source of truth across Next.js, Vite, Remix & Vue)*
 - **6 Zero-Telemetry Scripts:** `init-guard.mjs` · `check-companions.mjs` · `check-pr-scope.mjs` · `check-ui-hygiene.mjs` · `check-design-drift.mjs` · `self-test.mjs`
 - **Templates:** `.github/` workflows & agent-plan issue templates · `CODEOWNERS` · `tokens.json` · `stylelintrc.json` · `COMPONENT_DOC_TEMPLATE.md` · `CONTRIBUTING.md`
@@ -133,7 +133,7 @@ node /path/to/D2C-Guard/scripts/init-guard.mjs \
 - **Take only what you need** — drop in just `templates/github/workflows/pr-scope-check.yml` + templates if you prefer your own workflow.
 
 ```bash
-npm test   # 39/39 behavioral & hook tests
+npm test   # 39/39 behavioral & hook tests — runs in CI on every push & PR
 ```
 
 <div align="center">

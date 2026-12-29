@@ -104,7 +104,42 @@ Always present **2–3 curated, accessible theme options** and let the developer
 - **Grid alignment:** Use a consistent responsive column grid (e.g., 12-col with `16px` mobile / `24px` desktop gutters), outer container margins, and aligned horizontal baselines across sibling cards.
 - **Borderless test:** If you removed every card border, related elements should still clearly group through spacing alone.
 
-## 13. Web Kit Build Order (Lock Before Screens)
+## 13. Law of Common Region (Creating Sections)
+*Elements inside the same visual boundary are perceived as one group — even across spacing.*
+- **Lightest → strongest boundaries:** Prefer **(1) subtle background shift** → **(2) single-axis hairline divider** → **(3) bordered card** (strongest).
+- **Avoid box soup:** Don't nest bordered cards inside bordered cards inside bordered cards; keep nesting to **1–2 levels** using spacing or surface tone for inner groups.
+- **One region = one topic:** Never mix unrelated controls or metrics in a card just to fill space. Keep padding, radius, and tokens identical across sibling sections.
+
+## 14. Von Restorff Effect (Drawing Attention)
+*When multiple similar items appear, the one that looks different stands out most.*
+- **Isolate what matters:** Use it for the **one primary CTA**, a recommended tier, a critical alert/status badge, unread dots, or the active stepper step.
+- **Avoid over-isolation:** If 5 things pop at once, nothing pops. Limit strong contrast/accent isolation to **one dominant focal point per section**, and pair color with weight/icon/label for accessibility.
+
+## 15. Law of Common Fate (Behavioral Prediction & Motion)
+*Elements moving or changing together are perceived as related and sharing behavior.*
+- **Synchronized states:** Hovering a row, card, or menu item highlights the entire clickable unit together.
+- **Predictable transitions:** Drawers, accordions, sidebars, and drag-and-drop placeholders should move along a shared axis (`150–250ms`) so users see cause and effect.
+- **Respect `prefers-reduced-motion`:** Keep motion subtle and purposeful; never animate unrelated elements simultaneously.
+
+## 16. Text & Touch Target Sizes
+- **Readable text:** `16px` body default on web/mobile (`14px` acceptable in dense desktop admin tables); metadata/captions **`≥ 12px`**; mobile form inputs **`≥ 16px`** (prevents iOS auto-zoom).
+- **Measure & leading:** Cap prose at `50–75ch` (`max-w-prose`), body line-height `1.5`, headings `1.15–1.3`. Use `rem` / tokens so browser zoom works.
+- **Touch & click targets:** Aim for **`44 × 44px`** (Apple HIG) / **`48 × 48px`** (Material) on touch, and meet WCAG 2.2 AA (`≥ 24 × 24 CSS px` minimum; `36–40px` desktop controls). Expand hit-areas with padding around small icons, and keep **`≥ 8px` gap** between adjacent interactive targets.
+
+## 17. Responsive vs. Adaptive Grids
+- **Prefer a hybrid grid:** Use **fluid columns** (`fr` / `%`) inside a `max-width` container (responsive) paired with **breakpoint column steps** (adaptive — e.g., `12 → 8 → 4` columns across desktop / tablet / mobile).
+- **Consistent gutters & margins:** e.g., `16px` mobile / `24px` desktop gutters so layouts never stretch unreadably wide or hug viewport edges.
+
+## 18. Typescale Setup & Modular Ratios
+- **Pick one base (`16px` web / `14px` dense app) and one modular ratio:**
+  - `1.067` (Minor Second) — ultra-dense terminals
+  - `1.125` (Major Second) — **dashboards, admin portals, SaaS**
+  - `1.200` (Minor Third) — **general web apps & docs**
+  - `1.250` (Major Third) — editorial / product pages
+  - `1.333` (Perfect Fourth) — bold marketing hero pages
+- **Round to clean tokens** mapped to semantic roles (`display`, `h1`, `h2`, `h3`, `body`, `body-sm`, `caption`), pairing tighter line-height/tracking on large headings and comfortable leading (`1.5`) on body text. Use CSS `clamp()` for smooth fluid heading scaling across breakpoints.
+
+## 19. Web Kit Build Order (Lock Before Screens)
 1. **Brand & Theme Choice** → developer/designer selects palette, fonts, and icon pack.
 2. **Tokens & Variables** → Light + Dark semantic tokens in Figma and CSS.
 3. **Core Primitives** → Button, Input, Select, Checkbox/Switch, Badge, Card, Alert, Dialog, Popover, Table, Tabs, ToggleGroup, Skeleton, Empty state.

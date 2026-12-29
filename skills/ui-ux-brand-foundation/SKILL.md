@@ -31,10 +31,12 @@ Always present **2–3 curated, accessible theme options** and let the developer
 - **No gray text on colored backgrounds:** Use a darker/higher-contrast **solid** shade of the same background hue (never generic gray or text `opacity`) so text stays crisp and harmonious.
 - Once picked, lock them as Figma Variables + CSS semantic tokens inside the project's canonical UI Kit.
 
-## 3. Typography & Iconography Lock
+## 3. Typography, Iconography & Imagery Lock
 - **Fonts:** Use **1 clean primary sans** for dense apps/dashboards (or **up to 2 distinct Google Fonts** for heading + body contrast on editorial/marketing sites) + **1 monospace strictly** for IDs, codes, hashes, and shortcuts. Load only needed weights and enable `tabular-nums` on KPIs, tables, and currency values. See `typography-standards` for the full scale, pairing, glyph & accessibility rules.
 - **Type Scale:** Keep hierarchy tight and legible (Page Title, Section Heading, Body, Caption/Meta).
-- **Icons:** Discuss and lock **one single icon library** and **one stroke style** across the entire project. Never mix icon packs.
+- **Icons (SVG Only):** Lock **one single SVG icon library** and **one stroke style** across the entire project. Keep icons small and unobtrusive; never use raster PNG icons or mix icon packs.
+- **Photos & Text Over Images:** Avoid overlaying text directly on busy photos — place text beside or beneath solid-background imagery. When an overlay is required, add a dark/light scrim and verify ≥ 4.5:1 contrast. Use crisp, authentic, domain-matched photos with consistent lighting/shadows (WebP/AVIF, explicit `aspect-ratio` to prevent layout shift); avoid fake/cheesy stock imagery.
+- **Product Screenshots:** Crop tightly to highlight the **main feature**, reduce surrounding noise (mask/dim/frame cleanly), and ensure UI text remains legible at display size.
 
 ## 4. Clean UX, Spacing & Anti-Bloat Rules
 - **No bulky screens:** Leave breathing room. Follow a consistent **4px / 8px spacing scale** with balanced card padding, row height, and section gaps.

@@ -22,7 +22,8 @@ Always present **2–3 curated, accessible theme options** and let the developer
   - `primary` / `primary-foreground`, `accent` / `accent-foreground`
   - `success`, `warning`, `destructive`, `info`
   - `chart-1..5` (only if the product needs data visualizations)
-- Show **both Light and Dark mode** contrast pairs (aim for WCAG AA ≥ 4.5:1 for body text).
+- **Show both Light and Dark mode** contrast pairs (aim for WCAG AA ≥ 4.5:1 for body text).
+- **No gray text on colored backgrounds:** Use a darker/higher-contrast **solid** shade of the same background hue (never generic gray or text `opacity`) so text stays crisp and harmonious.
 - Once picked, lock them as Figma Variables + CSS semantic tokens inside the project's canonical UI Kit.
 
 ## 3. Typography & Iconography Lock
@@ -78,6 +79,8 @@ Always present **2–3 curated, accessible theme options** and let the developer
 - **Weight & Contrast:** Use bold/semibold + strong foreground contrast for primary info; mute secondary labels instead of making text unreadably tiny.
 - **Color Restraint:** Reserve your primary accent for the main action and critical status — if everything is highlighted, nothing stands out.
 - **Whitespace & Position:** Give key summaries and primary CTAs breathing room so they act like a spotlight.
+- **Strength ranking (strongest → subtlest):** `motion/animation` → `color & contrast` → `size` → `placement`. Use lighter levers first; save motion/accent color for true priorities.
+- **Label primary vs. secondary** explicitly before styling, and apply **"Do the Opposite"**: emphasize the focal element by *removing* surrounding noise instead of making everything louder.
 - **Squint Test:** Blur the screen visually — the page focus, **one primary action**, and distinct sections must still read clearly.
 
 ## 10. Law of Prägnanz (Simplicity)
@@ -102,6 +105,7 @@ Always present **2–3 curated, accessible theme options** and let the developer
   - Group separation (`24–32px` / `gap-6`–`8`): between sections, cards, header ↔ table
   - Major blocks (`40–48px+` / `gap-10`–`12`): page-level vertical breaks
 - **Grid alignment:** Use a consistent responsive column grid (e.g., 12-col with `16px` mobile / `24px` desktop gutters), outer container margins, and aligned horizontal baselines across sibling cards.
+- **Right-angle corner rule & generous whitespace:** Keep corner padding balanced vertically and horizontally inside cards/modals (e.g., `16px` top/right/bottom/left), minimize indentation variations, and **start with generous empty space** — tighten only when content genuinely needs density.
 - **Borderless test:** If you removed every card border, related elements should still clearly group through spacing alone.
 
 ## 13. Law of Common Region (Creating Sections)

@@ -126,9 +126,15 @@ Always present **2–3 curated, accessible theme options** and let the developer
 - **Measure & leading:** Cap prose at `50–75ch` (`max-w-prose`), body line-height `1.5`, headings `1.15–1.3`. Use `rem` / tokens so browser zoom works.
 - **Touch & click targets:** Aim for **`44 × 44px`** (Apple HIG) / **`48 × 48px`** (Material) on touch, and meet WCAG 2.2 AA (`≥ 24 × 24 CSS px` minimum; `36–40px` desktop controls). Expand hit-areas with padding around small icons, and keep **`≥ 8px` gap** between adjacent interactive targets.
 
-## 17. Responsive vs. Adaptive Grids
+## 17. Responsive vs. Adaptive Grids & Core Grid Types
 - **Prefer a hybrid grid:** Use **fluid columns** (`fr` / `%`) inside a `max-width` container (responsive) paired with **breakpoint column steps** (adaptive — e.g., `12 → 8 → 4` columns across desktop / tablet / mobile).
+- **4 Core Grid Types (pick what fits the content):**
+  - **Column (e.g., 12-col):** Flexible responsive layout for apps, dashboards, and marketing pages (divides cleanly into 2, 3, 4, 6 columns). Custom odd/editorial counts (e.g., 5-col) work when variety fits the content.
+  - **Baseline:** Horizontal rhythm matching line-height / `4px–8px` spacing units so text baselines align across columns.
+  - **Modular:** Columns + rows creating uniform cells (ideal for card galleries, product catalogs, Bento grids).
+  - **Hierarchical:** Intentional asymmetric splits (e.g., **⅔ main + ⅓ sidebar**, hero + feed) driven by content importance and narrative flow.
 - **Consistent gutters & margins:** e.g., `16px` mobile / `24px` desktop gutters so layouts never stretch unreadably wide or hug viewport edges.
+- **Structure in grayscale first:** Validate **typography + grid + hierarchy in black-and-white** *before* adding colors, imagery, or animations — if it reads cleanly in B&W, color will elevate it.
 
 ## 18. Typescale Setup & Modular Ratios
 - **Pick one base (`16px` web / `14px` dense app) and one modular ratio:**

@@ -36,6 +36,7 @@ Always present **2–3 curated, accessible theme options** and let the developer
 - **Type Scale:** Keep hierarchy tight and legible (Page Title, Section Heading, Body, Caption/Meta).
 - **Icons (SVG Only):** Lock **one single SVG icon library** and **one stroke style** across the entire project. Keep icons small and unobtrusive; never use raster PNG icons or mix icon packs.
 - **Photos & Text Over Images:** Avoid overlaying text directly on busy photos — place text beside or beneath solid-background imagery. When an overlay is required, add a dark/light scrim and verify ≥ 4.5:1 contrast. Use crisp, authentic, domain-matched photos with consistent lighting/shadows (WebP/AVIF, explicit `aspect-ratio` to prevent layout shift); avoid fake/cheesy stock imagery.
+- **Image Prep & Harmonization (incl. AI tools):** Use AI editing sparingly for practical cleanup (background/object removal, boundary expansion, upscaling), and always **harmonize cutout colors, shadows, and lighting** with the destination background so composites blend naturally without visible artifacts.
 - **Product Screenshots:** Crop tightly to highlight the **main feature**, reduce surrounding noise (mask/dim/frame cleanly), and ensure UI text remains legible at display size.
 
 ## 4. Clean UX, Spacing & Anti-Bloat Rules

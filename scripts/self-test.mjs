@@ -272,14 +272,19 @@ test("CI pr-scope-check.yml stays in parity with scripts/lib/scope-rules.mjs", (
   }
 });
 
-test("All template GitHub workflow actions are pinned to 40-char commit SHAs", () => {
-  const wfDir = path.join(ROOT, "templates/github/workflows");
-  for (const file of fs.readdirSync(wfDir).filter((f) => f.endsWith(".yml"))) {
-    const content = fs.readFileSync(path.join(wfDir, file), "utf8");
-    const usesMatches = [...content.matchAll(/uses:\s*([^\s#]+)/g)];
-    assert.ok(usesMatches.length > 0, `Expected at least one uses: in ${file}`);
-    for (const [, ref] of usesMatches) {
-      assert.match(ref, /@[0-9a-f]{40}$/, `Unpinned action in ${file}: ${ref}`);
+test("All GitHub workflow actions (repo & templates) are pinned to 40-char commit SHAs", () => {
+  const dirs = [
+    path.join(ROOT, ".github/workflows"),
+    path.join(ROOT, "templates/github/workflows"),
+  ];
+  for (const wfDir of dirs) {
+    for (const file of fs.readdirSync(wfDir).filter((f) => f.endsWith(".yml"))) {
+      const content = fs.readFileSync(path.join(wfDir, file), "utf8");
+      const usesMatches = [...content.matchAll(/uses:\s*([^\s#]+)/g)];
+      assert.ok(usesMatches.length > 0, `Expected at least one uses: in ${file}`);
+      for (const [, ref] of usesMatches) {
+        assert.match(ref, /@[0-9a-f]{40}$/, `Unpinned action in ${file}: ${ref}`);
+      }
     }
   }
 });

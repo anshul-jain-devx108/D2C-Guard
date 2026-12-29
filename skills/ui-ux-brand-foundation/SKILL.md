@@ -62,8 +62,8 @@ Present **2–3 curated, accessible Light/Dark options** for approval before loc
 
 ## 8. States, Feedback, Errors & Ethics
 - **Required states:** `default`, `hover`, `focus`, `disabled`, `loading` (skeleton), `empty`, `error`.
-- **Feedback & system status:** Instant pending state (`Saving…`), clear toast/inline confirmation, useful timestamps (*Last synced 2m ago*).
-- **Error prevention & handling:** Smart defaults, inline validation, Undo/confirm on destructive actions. On error, state **(1) what happened**, **(2) why** (plain language), and **(3) exact next step** — never wipe user input.
+- **Feedback & system status:** Instant pending state (`Saving…`), clear toast/inline confirmation, useful timestamps (*Last synced 2m ago*). Keep action verbs consistent end-to-end (button `"Publish"` → toast `"Published"`, active voice, sentence case).
+- **Error prevention & handling:** Smart defaults, inline validation, Undo/confirm on destructive actions. On error, state **(1) what happened**, **(2) why** (plain language, no vague apologies), and **(3) exact next step** — never wipe user input. Treat empty states as a clear invitation to act.
 - **Ethical design:** Zero dark patterns, fake urgency, guilt-trip copy, hidden opt-outs, or noisy notification spam.
 
 ## 9. Web Kit Build Order (Lock Before Screens)

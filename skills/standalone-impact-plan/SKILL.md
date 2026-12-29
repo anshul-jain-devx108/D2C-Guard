@@ -32,6 +32,7 @@ Prioritize every proposed feature on **Importance × Feasibility/Viability**:
 - **Type:** `feat` (new) vs. `fix` (bugfix / alignment) vs. `chore` (infra/docs)
 - **Layer:** `Design System` OR `Feature Screen` OR `Infra/Docs` — **never mix** in one plan.
 - If the request is large (> ~400 non-lockfile lines or touches multiple layers), **split it into small standalone plans** that can be reviewed, merged, and verified independently (e.g., Stage 1: Design PR `Refs #N` → Stage 2: Screen PR `Closes #N`).
+- **Control Scope Creep (`Now` vs. `Later` + Explicit Assumptions):** Separate what ships **now** from what waits for **later** (never build *"everything at once"*). When priorities clash, compare **relative effort (`1×`, `2×`, `3×`)** and require a clear *"why"* per feature. Document every unknown explicitly as an **Assumption** (what *is* included vs. deferred) so nothing sneaks in silently.
 
 ## 2. Impact Analysis (No Unaware Changes)
 List explicitly before editing:
@@ -67,5 +68,6 @@ State explicitly:
   1. ...
   2. ...
 - **Open Questions (Stop & Ask):** None | ...
+- **Assumptions (`Now` vs. `Later`):** None | ...
 - **Verification:** tsc · lint · build · hygiene · Playwright (Light/Dark vs. Figma)
 ```

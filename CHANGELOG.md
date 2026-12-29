@@ -12,6 +12,7 @@ All notable changes to **D2C Guard** are documented in this file.
 - **CI rule parity:** Added automated tests verifying `templates/github/workflows/pr-scope-check.yml` matches `scripts/lib/scope-rules.mjs` (39/39 passing).
 
 ### Added & Improved
+- Added optional **`d2c-guard.config.json`** (`scripts/lib/config.mjs` + `templates/d2c-guard.config.json`) for custom branches, `maxPrLines`, optional gates, paths, `hygiene.ignorePaths`, and `hygiene.allowHex` (wired into `check-ui-hygiene.mjs`).
 - Added `information-architecture` skill and `ux-critique-reviewer` subagent.
 - De-duplicated and trimmed `ui-ux-brand-foundation` (−64%) and `standalone-impact-plan` (−36%, with fast-path for small bugfixes).
 - Refreshed `README.md` with explicit hook permission behavior, skills/reviewers tables, and modular adoption guidance.

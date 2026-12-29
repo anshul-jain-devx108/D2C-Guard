@@ -147,12 +147,15 @@ test("isLockfile ignores lockfiles cleanly", () => {
 
 // 6. Behavioral subprocess tests: check-ui-hygiene.mjs (both Antigravity & Claude Code)
 const hygieneScript = path.join(ROOT, "scripts/check-ui-hygiene.mjs");
-function runHook(payload) {
-  const out = execFileSync(process.execPath, [hygieneScript], {
+function runHookRaw(payload) {
+  return execFileSync(process.execPath, [hygieneScript], {
     input: typeof payload === "string" ? payload : JSON.stringify(payload),
     encoding: "utf8",
-  });
-  return JSON.parse(out.trim());
+  }).trim();
+}
+function runHook(payload) {
+  const out = runHookRaw(payload);
+  return out ? JSON.parse(out) : null;
 }
 
 test("Hygiene hook (Antigravity) catches 6-digit hex & MOCK array", () => {
@@ -162,7 +165,7 @@ test("Hygiene hook (Antigravity) catches 6-digit hex & MOCK array", () => {
       args: { Path: "src/features/a.tsx", Content: "const MOCK_DATA = []; const c = '#ff0000';" },
     },
   });
-  assert.equal(res.decision, "ask");
+  assert.equal(res?.decision, "ask");
   assert.match(res.reason, /D2C Guard/);
   assert.match(res.reason, /Raw hex color/);
   assert.match(res.reason, /Hardcoded mock/);
@@ -176,9 +179,9 @@ test("Hygiene hook (Claude Code) catches 3-digit hex, rgb(), hsl() & CSS files",
       content: ".x { color: #f00; background: rgb(10, 20, 30); border-color: hsl(200, 50%, 50%); }",
     },
   });
-  assert.equal(res.hookSpecificOutput?.permissionDecision, "ask");
-  assert.match(res.hookSpecificOutput?.permissionDecisionReason, /#f00/);
-  assert.match(res.hookSpecificOutput?.permissionDecisionReason, /rgb\(/);
+  assert.equal(res?.hookSpecificOutput?.permissionDecision, "ask");
+  assert.match(res.hookSpecificOutput.permissionDecisionReason, /#f00/);
+  assert.match(res.hookSpecificOutput.permissionDecisionReason, /rgb\(/);
 });
 
 test("Hygiene hook (Claude Code) catches 8-digit hex & manual dark: override", () => {
@@ -189,27 +192,60 @@ test("Hygiene hook (Claude Code) catches 8-digit hex & manual dark: override", (
       new_string: 'className="bg-[#ff000080] dark:bg-zinc-900"',
     },
   });
-  assert.equal(res.hookSpecificOutput?.permissionDecision, "ask");
-  assert.match(res.hookSpecificOutput?.permissionDecisionReason, /#ff000080/);
-  assert.match(res.hookSpecificOutput?.permissionDecisionReason, /dark:/);
+  assert.equal(res?.hookSpecificOutput?.permissionDecision, "ask");
+  assert.match(res.hookSpecificOutput.permissionDecisionReason, /#ff000080/);
+  assert.match(res.hookSpecificOutput.permissionDecisionReason, /dark:/);
 });
 
-test("Hygiene hook allows clean semantic token code (Claude Code & Antigravity)", () => {
-  const ag = runHook({
+test("Hygiene hook scans distributor/ & BuildButton.tsx (no unanchored dist|build skip)", () => {
+  const distRes = runHook({
+    tool_name: "Write",
+    tool_input: { file_path: "src/features/distributor/page.tsx", content: "const c = '#123456';" },
+  });
+  assert.equal(distRes?.hookSpecificOutput?.permissionDecision, "ask");
+
+  const buildRes = runHook({
+    tool_name: "Write",
+    tool_input: { file_path: "src/components/BuildButton.tsx", content: "const c = '#abcdef';" },
+  });
+  assert.equal(buildRes?.hookSpecificOutput?.permissionDecision, "ask");
+});
+
+test("Hygiene hook ignores comments (// see #123) and CSS ID selectors (#add)", () => {
+  const commentOut = runHookRaw({
+    tool_name: "Write",
+    tool_input: { file_path: "src/features/ok.tsx", content: "// see #123 for context\nexport const A = 1;" },
+  });
+  assert.equal(commentOut, "");
+
+  const cssOut = runHookRaw({
+    tool_name: "Write",
+    tool_input: { file_path: "src/features/ok.css", content: "#add { display: flex; }\n#bad { gap: 8px; }" },
+  });
+  assert.equal(cssOut, "");
+});
+
+test("Hygiene hook stays silent (never returns allow) for clean & out-of-scope files", () => {
+  const ag = runHookRaw({
     toolCall: { name: "write_file", args: { Path: "src/features/ok.tsx", Content: 'export const A = () => <div className="bg-card text-foreground" />;' } },
   });
-  assert.equal(ag.decision, "allow");
+  assert.equal(ag, "");
 
-  const cc = runHook({
+  const cc = runHookRaw({
     tool_name: "Write",
     tool_input: { file_path: "src/features/ok.tsx", content: 'export const A = () => <div className="bg-card text-foreground" />;' },
   });
-  assert.equal(cc.hookSpecificOutput?.permissionDecision, "allow");
+  assert.equal(cc, "");
+
+  const sensitive = runHookRaw({
+    tool_name: "Write",
+    tool_input: { file_path: "/home/user/.zshrc", content: "export FOO=bar" },
+  });
+  assert.equal(sensitive, "");
 });
 
-test("Hygiene hook fails open on invalid JSON", () => {
-  const res = runHook("{not-json");
-  assert.equal(res.decision, "allow");
+test("Hygiene hook fails open silently on invalid JSON", () => {
+  assert.equal(runHookRaw("{not-json"), "");
 });
 
 console.log("");

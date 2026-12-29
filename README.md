@@ -12,7 +12,7 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-22A05A?style=flat-square&labelColor=16181D)](LICENSE)
 [![Harnesses](https://img.shields.io/badge/works_with-Antigravity%20|%20Claude%20|%20Cursor%20|%20Codex-3B82F6?style=flat-square&labelColor=16181D)](#install)
 [![Skills & Agents](https://img.shields.io/badge/10_skills_·_5_reviewers-8B5CF6?style=flat-square&labelColor=16181D)](#whats-included)
-[![Self Tests](https://img.shields.io/badge/tests-35%2F35_passing-22A05A?style=flat-square&labelColor=16181D)](#self-tests)
+[![Self Tests](https://img.shields.io/badge/tests-37%2F37_passing-22A05A?style=flat-square&labelColor=16181D)](#self-tests)
 
 </div>
 
@@ -133,7 +133,7 @@ node /path/to/D2C-Guard/scripts/init-guard.mjs \
 - **Take only what you need** — drop in just `templates/github/workflows/pr-scope-check.yml` + templates if you prefer your own workflow.
 
 ```bash
-npm test   # 35/35 behavioral & hook tests
+npm test   # 37/37 behavioral & hook tests
 ```
 
 <div align="center">

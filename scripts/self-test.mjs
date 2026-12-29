@@ -11,6 +11,8 @@ import {
   isLockfile,
   isScreenFile,
 } from "./lib/scope-rules.mjs";
+import { DEFAULT_CONFIG, loadConfig } from "./lib/config.mjs";
+import { scanText } from "./check-ui-hygiene.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
@@ -79,6 +81,7 @@ test("Logo asset present (logo.png or logo.svg)", () => {
 });
 
 for (const rel of [
+  "scripts/lib/config.mjs",
   "scripts/lib/scope-rules.mjs",
   "scripts/check-companions.mjs",
   "scripts/check-design-drift.mjs",
@@ -287,6 +290,24 @@ test("All GitHub workflow actions (repo & templates) are pinned to 40-char commi
       }
     }
   }
+});
+
+// 8. Optional d2c-guard.config.json loader & allowHex support
+test("loadConfig returns defaults when missing and merges overrides when present", () => {
+  const missing = loadConfig(path.join(ROOT, "templates/does-not-exist"));
+  assert.equal(missing.branches.base, DEFAULT_CONFIG.branches.base);
+  assert.equal(missing.maxPrLines, 400);
+  assert.equal(missing.gates.figma, true);
+
+  const tpl = loadConfig(path.join(ROOT, "templates"));
+  assert.equal(tpl.branches.production, "main");
+  assert.deepEqual(tpl.hygiene.allowHex, []);
+});
+
+test("scanText honors hygiene.allowHex while still catching other hex colors", () => {
+  const cfg = { hygiene: { allowHex: ["#df9332"] } };
+  assert.equal(scanText("const a = '#DF9332';", "src/features/a.tsx", cfg).length, 0);
+  assert.equal(scanText("const a = '#DF9332'; const b = '#ff0000';", "src/features/a.tsx", cfg).length, 1);
 });
 
 console.log("");

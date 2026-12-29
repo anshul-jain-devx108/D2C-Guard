@@ -1,0 +1,22 @@
+{
+  "branches": {
+    "base": "dev",
+    "staging": "test",
+    "production": "main"
+  },
+  "maxPrLines": 400,
+  "gates": {
+    "issue": true,
+    "figma": true,
+    "playwright": true,
+    "scopeSeparation": true
+  },
+  "paths": {
+    "design": [],
+    "screen": []
+  },
+  "hygiene": {
+    "ignorePaths": [],
+    "allowHex": []
+  }
+}

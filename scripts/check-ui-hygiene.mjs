@@ -1,6 +1,8 @@
 #!/usr/bin/env node
 import fs from "node:fs";
 import path from "node:path";
+import { pathToFileURL } from "node:url";
+import { loadConfig } from "./lib/config.mjs";
 
 const UI_FILE_RE = /\.(tsx|jsx|ts|js|css)$/i;
 const SKIP_PATH_RE =
@@ -46,14 +48,25 @@ function stripCssSelectorHeads(text) {
   return text.replace(/^[^{};]*?(?=\{)/gm, "");
 }
 
-export function scanText(text, filePath = "") {
+export function scanText(text, filePath = "", config = {}) {
   const cleaned = stripCodeComments(text);
   const isCss = /\.css$/i.test(filePath);
   const cssCleaned = isCss ? stripCssSelectorHeads(cleaned) : cleaned;
+  const allowHex = new Set(
+    (config.hygiene?.allowHex || []).map((h) => String(h).toLowerCase())
+  );
 
   const findings = [];
   for (const check of CHECKS) {
     const target = check.ignoreCssSelectors ? cssCleaned : check.stripComments ? cleaned : text;
+    if (check.name === "Raw hex color" && allowHex.size > 0) {
+      const globalRe = new RegExp(check.re.source, "g");
+      const bad = [...target.matchAll(globalRe)]
+        .map((m) => m[0])
+        .find((hex) => !allowHex.has(hex.toLowerCase()));
+      if (bad) findings.push(`${check.name} ("${bad}") — ${check.hint}`);
+      continue;
+    }
     const match = target.match(check.re);
     if (match) {
       findings.push(`${check.name} ("${match[0]}") — ${check.hint}`);
@@ -62,20 +75,27 @@ export function scanText(text, filePath = "") {
   return findings;
 }
 
-function scanDirectory(dir) {
+function isIgnoredByConfig(filePath, config) {
+  const norm = String(filePath || "").replace(/\\/g, "/");
+  const patterns = config?.hygiene?.ignorePaths || [];
+  return patterns.some((prefix) => prefix && norm.includes(String(prefix).replace(/\\/g, "/")));
+}
+
+function scanDirectory(dir, config) {
   let count = 0;
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
     const full = path.join(dir, entry.name);
     if (entry.isDirectory()) {
       if (entry.name === "node_modules" || entry.name === ".next") continue;
-      count += scanDirectory(full);
+      count += scanDirectory(full, config);
     } else if (
       UI_FILE_RE.test(entry.name) &&
       !SKIP_PATH_RE.test(full) &&
+      !isIgnoredByConfig(full, config) &&
       IN_SCOPE_RE.test(full)
     ) {
       const content = fs.readFileSync(full, "utf8");
-      const findings = scanText(content, full);
+      const findings = scanText(content, full, config);
       if (findings.length > 0) {
         console.log(`\n${full}`);
         for (const f of findings) console.log(`  - ${f}`);
@@ -130,45 +150,54 @@ function askResponse(format, reason) {
   return { decision: "ask", reason };
 }
 
-// CLI mode: node check-ui-hygiene.mjs --dir src
-const dirIdx = process.argv.indexOf("--dir");
-if (dirIdx !== -1 && process.argv[dirIdx + 1]) {
-  const targetDir = path.resolve(process.argv[dirIdx + 1]);
-  const total = scanDirectory(targetDir);
-  console.log(`\nScanned ${targetDir}: ${total} hygiene finding(s).`);
-  process.exit(total > 0 ? 1 : 0);
-}
+const isMain =
+  Boolean(process.argv[1]) &&
+  import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href;
 
-// Hook mode (supports both Antigravity & Claude Code PreToolUse stdin/stdout contracts).
-// IMPORTANT: Never emit "allow" — stay silent (exit 0, empty stdout) when no finding is triggered
-// so normal host permission prompts remain intact for every file (including ~/.zshrc, settings.json, etc.).
-let raw = "";
-try {
-  raw = fs.readFileSync(0, "utf8");
-} catch {
-  process.exit(0);
-}
+if (isMain) {
+  // CLI mode: node check-ui-hygiene.mjs --dir src
+  const dirIdx = process.argv.indexOf("--dir");
+  if (dirIdx !== -1 && process.argv[dirIdx + 1]) {
+    const targetDir = path.resolve(process.argv[dirIdx + 1]);
+    const config = loadConfig(process.cwd());
+    const total = scanDirectory(targetDir, config);
+    console.log(`\nScanned ${targetDir}: ${total} hygiene finding(s).`);
+    process.exit(total > 0 ? 1 : 0);
+  }
 
-try {
-  const payload = JSON.parse(raw || "{}");
-  const parsed = extractHookInput(payload);
-
-  if (
-    !parsed.filePath ||
-    !UI_FILE_RE.test(parsed.filePath) ||
-    SKIP_PATH_RE.test(parsed.filePath) ||
-    !IN_SCOPE_RE.test(parsed.filePath)
-  ) {
+  // Hook mode (supports both Antigravity & Claude Code PreToolUse stdin/stdout contracts).
+  // IMPORTANT: Never emit "allow" — stay silent (exit 0, empty stdout) when no finding is triggered
+  // so normal host permission prompts remain intact for every file (including ~/.zshrc, settings.json, etc.).
+  let raw = "";
+  try {
+    raw = fs.readFileSync(0, "utf8");
+  } catch {
     process.exit(0);
   }
 
-  const findings = scanText(parsed.text, parsed.filePath);
-  if (findings.length > 0) {
-    const reason = `D2C Guard UI hygiene check flagged ${path.basename(parsed.filePath)}:\n- ${findings.join("\n- ")}`;
-    console.log(JSON.stringify(askResponse(parsed.format, reason)));
-  }
-} catch {
-  // Fail open silently on unexpected input without overriding host permissions
-}
+  try {
+    const payload = JSON.parse(raw || "{}");
+    const parsed = extractHookInput(payload);
+    const config = loadConfig(process.cwd());
 
-process.exit(0);
+    if (
+      !parsed.filePath ||
+      !UI_FILE_RE.test(parsed.filePath) ||
+      SKIP_PATH_RE.test(parsed.filePath) ||
+      isIgnoredByConfig(parsed.filePath, config) ||
+      !IN_SCOPE_RE.test(parsed.filePath)
+    ) {
+      process.exit(0);
+    }
+
+    const findings = scanText(parsed.text, parsed.filePath, config);
+    if (findings.length > 0) {
+      const reason = `D2C Guard UI hygiene check flagged ${path.basename(parsed.filePath)}:\n- ${findings.join("\n- ")}`;
+      console.log(JSON.stringify(askResponse(parsed.format, reason)));
+    }
+  } catch {
+    // Fail open silently on unexpected input without overriding host permissions
+  }
+
+  process.exit(0);
+}

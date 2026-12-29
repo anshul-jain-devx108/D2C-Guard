@@ -9,7 +9,9 @@ All notable changes to **D2C Guard** are documented in this file.
 - **`SKIP_PATH_RE`:** Anchored `dist|build` to full path segments so paths like `src/features/distributor/` and `src/components/BuildButton.tsx` are properly scanned.
 - **Hex false positives:** Strips code comments (`//`, `/* */`) and CSS selector heads (`#add { ... }`) before scanning, requiring value context for `#hex`.
 - **Supply chain:** Pinned all GitHub Actions across both `.github/workflows/` and `templates/github/workflows/` to 40-char commit SHAs and added `.github/dependabot.yml`.
-- **CI rule parity:** Added automated tests verifying `templates/github/workflows/pr-scope-check.yml` matches `scripts/lib/scope-rules.mjs` (39/39 passing).
+- **CI rule parity:** Exported regex constants directly from `scripts/lib/scope-rules.mjs` (including Jira/Linear ticket URLs) so `self-test.mjs` verifies `pr-scope-check.yml` against the real source — zero duplicate pattern list.
+- **Template SHA sync:** Verified template workflow action SHAs match `.github/workflows/` SHAs automatically (catches Dependabot drift).
+- **Broader file support:** `check-ui-hygiene.mjs` now scans `.scss`, `.sass`, `.less`, `.vue`, and `.svelte` alongside `.ts`/`.tsx`/`.js`/`.jsx`/`.css` (43/43 passing).
 
 ### Added & Improved
 - Added optional **`d2c-guard.config.json`** (`scripts/lib/config.mjs` + `templates/d2c-guard.config.json`) for custom branches, `maxPrLines`, optional gates, paths, `hygiene.ignorePaths`, and `hygiene.allowHex` (wired into `check-ui-hygiene.mjs`).

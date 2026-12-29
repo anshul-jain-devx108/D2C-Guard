@@ -5,6 +5,12 @@ import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import {
+  DESIGN_PATTERNS,
+  FIGMA_LINK_RE,
+  ISSUE_KEYWORD_RE,
+  LOCKFILE_RE,
+  SCREEN_PATTERNS,
+  TICKET_URL_RE,
   hasFigmaLink,
   hasValidIssueLink,
   isDesignFile,
@@ -252,44 +258,69 @@ test("Hygiene hook fails open silently on invalid JSON", () => {
 });
 
 // 7. CI parity & supply-chain safety checks
-test("CI pr-scope-check.yml stays in parity with scripts/lib/scope-rules.mjs", () => {
+test("CI pr-scope-check.yml stays in parity with exported scope-rules.mjs constants", () => {
   const wf = fs.readFileSync(
     path.join(ROOT, "templates/github/workflows/pr-scope-check.yml"),
     "utf8"
   );
-  const sharedPatterns = [
-    String.raw`/(^|\/)(src\/)?components\/(ui|shared)\//.test(p)`,
-    String.raw`/(^|\/)(src\/)?styles\//.test(p)`,
-    String.raw`/(^|\/)(src\/app\/)?globals\.css$/.test(p)`,
-    String.raw`/(^|\/)(src\/)?app\/design-system\//.test(p)`,
-    String.raw`/(^|\/)(theme|tokens)\.(ts|tsx|js|jsx|css|json)$/i.test(p)`,
-    String.raw`/(^|\/)(src\/)?(features|pages|screens|views|routes)\//.test(p)`,
-    String.raw`/(^|\/)(src\/)?app\/.+\/page\.(tsx|jsx|ts|js)$/.test(p)`,
-    String.raw`/(^|\/)(src\/)?app\/page\.(tsx|jsx|ts|js)$/.test(p)`,
-    String.raw`/\b(close[sd]?|fix(e[sd])?|resolve[sd]?|refs?)\s+#\d+\b/i.test(body)`,
-    String.raw`/https:\/\/(www\.)?figma\.com\/(design|file)\//i.test(body)`,
-    String.raw`/(package-lock\.json|pnpm-lock\.yaml|yarn\.lock|bun\.lockb?)$/i`,
+  const allRegexes = [
+    ...DESIGN_PATTERNS,
+    ...SCREEN_PATTERNS,
+    ISSUE_KEYWORD_RE,
+    TICKET_URL_RE,
+    FIGMA_LINK_RE,
+    LOCKFILE_RE,
   ];
-  for (const pattern of sharedPatterns) {
-    assert.ok(wf.includes(pattern), `Missing shared pattern in pr-scope-check.yml: ${pattern}`);
+  for (const re of allRegexes) {
+    assert.ok(
+      wf.includes(re.source),
+      `Missing exported rule source in pr-scope-check.yml: ${re.source}`
+    );
   }
 });
 
-test("All GitHub workflow actions (repo & templates) are pinned to 40-char commit SHAs", () => {
-  const dirs = [
-    path.join(ROOT, ".github/workflows"),
-    path.join(ROOT, "templates/github/workflows"),
-  ];
-  for (const wfDir of dirs) {
-    for (const file of fs.readdirSync(wfDir).filter((f) => f.endsWith(".yml"))) {
-      const content = fs.readFileSync(path.join(wfDir, file), "utf8");
+test("All GitHub workflow actions are SHA-pinned and template pins match repo pins", () => {
+  const collectPins = (dir) => {
+    const map = new Map();
+    for (const file of fs.readdirSync(dir).filter((f) => f.endsWith(".yml"))) {
+      const content = fs.readFileSync(path.join(dir, file), "utf8");
       const usesMatches = [...content.matchAll(/uses:\s*([^\s#]+)/g)];
       assert.ok(usesMatches.length > 0, `Expected at least one uses: in ${file}`);
       for (const [, ref] of usesMatches) {
         assert.match(ref, /@[0-9a-f]{40}$/, `Unpinned action in ${file}: ${ref}`);
+        const [action, sha] = ref.split("@");
+        if (!map.has(action)) map.set(action, new Set());
+        map.get(action).add(sha);
       }
     }
+    return map;
+  };
+  const repoPins = collectPins(path.join(ROOT, ".github/workflows"));
+  const templatePins = collectPins(path.join(ROOT, "templates/github/workflows"));
+  for (const [action, shas] of templatePins.entries()) {
+    if (repoPins.has(action)) {
+      assert.deepEqual(
+        [...shas],
+        [...repoPins.get(action)],
+        `SHA mismatch between .github/workflows and templates/github/workflows for ${action}`
+      );
+    }
   }
+});
+
+test("Hygiene check also supports .scss, .vue and .svelte files", () => {
+  assert.equal(scanText(".x { color: #ff0000; }", "src/styles/app.scss").length, 1);
+  assert.equal(scanText("#add { gap: 8px; }", "src/styles/app.scss").length, 0);
+  const vueRes = runHook({
+    tool_name: "Write",
+    tool_input: { file_path: "src/views/Home.vue", content: '<div class="bg-[#123456]" />' },
+  });
+  assert.equal(vueRes?.hookSpecificOutput?.permissionDecision, "ask");
+  const svelteRes = runHook({
+    tool_name: "Write",
+    tool_input: { file_path: "src/routes/+page.svelte", content: '<div class="bg-[#654321]" />' },
+  });
+  assert.equal(svelteRes?.hookSpecificOutput?.permissionDecision, "ask");
 });
 
 // 8. Optional d2c-guard.config.json loader & allowHex support

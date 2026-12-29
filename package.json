@@ -1,0 +1,23 @@
+{
+  "name": "d2c-guard",
+  "version": "2.0.0",
+  "description": "Design-to-Code (D2C) & GitHub best-practices guardrail plugin for any frontend project.",
+  "type": "module",
+  "private": true,
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/anshul-jain-devx108/D2C-Guard.git"
+  },
+  "homepage": "https://github.com/anshul-jain-devx108/D2C-Guard",
+  "license": "MIT",
+  "scripts": {
+    "test": "node scripts/self-test.mjs",
+    "check:companions": "node scripts/check-companions.mjs",
+    "check:scope": "node scripts/check-pr-scope.mjs --base dev",
+    "check:hygiene": "node scripts/check-ui-hygiene.mjs --dir src",
+    "check:drift": "node scripts/check-design-drift.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

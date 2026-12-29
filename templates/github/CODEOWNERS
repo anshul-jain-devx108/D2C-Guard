@@ -1,0 +1,18 @@
+# Replace @owner with your GitHub username or team handle
+* @owner
+
+# Design System & Shared Components
+/src/components/ui/ @owner
+/src/components/shared/ @owner
+/src/styles/ @owner
+/src/app/globals.css @owner
+/src/app/design-system/ @owner
+
+# Feature Screens & Routes
+/src/features/ @owner
+/src/pages/ @owner
+/src/app/ @owner
+
+# Repo Governance & Workflows
+/.github/ @owner
+/AGENTS.md @owner

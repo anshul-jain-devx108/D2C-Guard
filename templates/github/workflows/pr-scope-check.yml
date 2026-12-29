@@ -1,0 +1,232 @@
+name: PR Scope Check
+
+on:
+  pull_request:
+    branches: [dev, main]
+    types: [opened, edited, synchronize, reopened, labeled, unlabeled]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+permissions:
+  pull-requests: read
+  issues: write
+
+jobs:
+  check-scope-separation:
+    name: Enforce Design vs. Screen Separation
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check issue link, Figma link, scope separation, title, comment & auto-label
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        with:
+          script: |
+            const pr = context.payload.pull_request;
+            const labels = (pr.labels || []).map((l) => l.name.toLowerCase());
+            const body = pr.body || "";
+            const signature = "<!-- shipguard-scope-check -->";
+
+            async function upsertComment(message) {
+              const comments = await github.paginate(github.rest.issues.listComments, {
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: pr.number,
+                per_page: 100,
+              });
+              const existing = comments.find(
+                (c) => c.user?.login === "github-actions[bot]" && (c.body || "").includes(signature)
+              );
+              const fullBody = `${signature}\n${message}`;
+              if (!existing) {
+                await github.rest.issues.createComment({
+                  owner: context.repo.owner,
+                  repo: context.repo.repo,
+                  issue_number: pr.number,
+                  body: fullBody,
+                });
+              } else if (existing.body !== fullBody) {
+                await github.rest.issues.updateComment({
+                  owner: context.repo.owner,
+                  repo: context.repo.repo,
+                  comment_id: existing.id,
+                  body: fullBody,
+                });
+              }
+            }
+
+            async function clearComment() {
+              const comments = await github.paginate(github.rest.issues.listComments, {
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: pr.number,
+                per_page: 100,
+              });
+              const existing = comments.find(
+                (c) => c.user?.login === "github-actions[bot]" && (c.body || "").includes(signature)
+              );
+              if (existing) {
+                await github.rest.issues.deleteComment({
+                  owner: context.repo.owner,
+                  repo: context.repo.repo,
+                  comment_id: existing.id,
+                });
+              }
+            }
+
+            async function removeLabelIfPresent(name) {
+              if (!labels.includes(name)) return;
+              try {
+                await github.rest.issues.removeLabel({
+                  owner: context.repo.owner,
+                  repo: context.repo.repo,
+                  issue_number: pr.number,
+                  name,
+                });
+              } catch {}
+            }
+
+            // 1. Issue / Ticket Gate
+            const hasLinkedIssue =
+              /(close[sd]?|fix(e[sd])?|resolve[sd]?|refs?)\s+#\d+/i.test(body) ||
+              /#\d+/.test(body) ||
+              /https?:\/\/([^\s/]+\.)?(atlassian\.net\/browse\/|linear\.app\/)/i.test(body);
+
+            if (!hasLinkedIssue) {
+              await github.rest.issues.addLabels({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: pr.number,
+                labels: ["needs-issue"],
+              });
+              await upsertComment(
+                "### ShipGuard Check Failed — Missing Issue Link\n\nAdd `Closes #<number>` (or `Refs #<number>` for a lower stacked PR) or a Jira/Linear URL to the PR description."
+              );
+              core.setFailed("No linked issue/ticket found in PR description.");
+              return;
+            }
+            await removeLabelIfPresent("needs-issue");
+
+            if (labels.includes("allow-mixed-scope")) {
+              await clearComment();
+              core.info("Bypassing scope check because 'allow-mixed-scope' label is present.");
+              return;
+            }
+
+            const files = await github.paginate(github.rest.pulls.listFiles, {
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              pull_number: pr.number,
+              per_page: 100,
+            });
+
+            const designFiles = [];
+            const screenFiles = [];
+
+            for (const file of files) {
+              const p = file.filename;
+              const isDesign =
+                p.startsWith("src/components/ui/") ||
+                p.startsWith("src/components/shared/") ||
+                p.startsWith("src/styles/") ||
+                p === "src/app/globals.css" ||
+                p.startsWith("src/app/design-system/") ||
+                /(^|\/)(theme|tokens)\.(ts|tsx|js|jsx|css|json)$/i.test(p);
+
+              const isScreen =
+                p.startsWith("src/features/") ||
+                p.startsWith("src/pages/") ||
+                (p.startsWith("src/app/") &&
+                  p.endsWith("/page.tsx") &&
+                  !p.startsWith("src/app/design-system/")) ||
+                p === "src/app/page.tsx";
+
+              if (isDesign) designFiles.push(p);
+              if (isScreen) screenFiles.push(p);
+            }
+
+            // 2. Figma Link Gate for frontend PRs
+            if (designFiles.length > 0 || screenFiles.length > 0) {
+              const hasFigmaLink = /https:\/\/(www\.)?figma\.com\/(design|file)\//i.test(body);
+              if (!hasFigmaLink) {
+                await github.rest.issues.addLabels({
+                  owner: context.repo.owner,
+                  repo: context.repo.repo,
+                  issue_number: pr.number,
+                  labels: ["missing-figma"],
+                });
+                await upsertComment(
+                  "### ShipGuard Check Failed — Missing Figma Link\n\nAdd the exact Figma URL (`https://www.figma.com/design/...`) to this frontend PR description."
+                );
+                core.setFailed("No Figma design link found in frontend PR description.");
+                return;
+              }
+              await removeLabelIfPresent("missing-figma");
+            }
+
+            // 3. Strict Layer Separation
+            if (designFiles.length > 0 && screenFiles.length > 0) {
+              await upsertComment(
+                [
+                  "### ShipGuard Check Failed — Mixed Design & Screen Changes",
+                  "",
+                  "Split this PR into a clean 2-stage stack:",
+                  "1. **Design PR** (`ds/feat-<name>` or `ds/fix-<name>`, use `Refs #<issue>`):",
+                  ...designFiles.map((f) => `   - \`${f}\``),
+                  "2. **Screen PR** (`feat/<screen>` or `fix/<screen>`, use `Closes #<issue>`):",
+                  ...screenFiles.map((f) => `   - \`${f}\``),
+                ].join("\n")
+              );
+              core.setFailed("This PR mixes Design System files with Feature Screen files.");
+              return;
+            }
+
+            // 4. Conventional feat/fix title prefix check
+            const title = (pr.title || "").trim();
+            if (designFiles.length > 0 && !/^(feat|fix)\((ds|ui)\): .+/.test(title)) {
+              await upsertComment(
+                `### ShipGuard Check Failed — Invalid Design PR Title\n\nExpected prefix \`feat(ds): \`, \`fix(ds): \`, \`feat(ui): \`, or \`fix(ui): \`. Got: \`${title}\``
+              );
+              core.setFailed(`Invalid Design PR title prefix: "${title}"`);
+              return;
+            }
+            if (screenFiles.length > 0 && !/^(feat|fix)(\([a-z0-9-]+\))?: .+/.test(title)) {
+              await upsertComment(
+                `### ShipGuard Check Failed — Invalid Screen PR Title\n\nExpected prefix \`feat(<screen>): \` or \`fix(<screen>): \`. Got: \`${title}\``
+              );
+              core.setFailed(`Invalid Screen PR title prefix: "${title}"`);
+              return;
+            }
+
+            // 5. Auto-label + soft large-pr warning
+            const LOCKFILE_RE = /(package-lock\.json|pnpm-lock\.yaml|yarn\.lock|bun\.lockb?)$/i;
+            const changedLines = files
+              .filter((f) => !LOCKFILE_RE.test(f.filename))
+              .reduce((sum, f) => sum + (f.additions || 0) + (f.deletions || 0), 0);
+
+            const labelsToAdd = [];
+            if (designFiles.length > 0) labelsToAdd.push("design-system");
+            else if (screenFiles.length > 0) labelsToAdd.push("feature-screen");
+            if (title.startsWith("feat")) labelsToAdd.push("enhancement");
+            if (title.startsWith("fix")) labelsToAdd.push("bug");
+            if (changedLines > 400) {
+              labelsToAdd.push("large-pr");
+              core.warning(
+                `Large PR detected (${changedLines} non-lockfile lines > 400). Consider splitting.`
+              );
+            }
+
+            if (labelsToAdd.length > 0) {
+              await github.rest.issues.addLabels({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: pr.number,
+                labels: labelsToAdd,
+              });
+            }
+
+            await clearComment();
+            core.info(
+              `Passed (design: ${designFiles.length}, screen: ${screenFiles.length}, lines: ${changedLines}, labels: [${labelsToAdd.join(", ")}]).`
+            );

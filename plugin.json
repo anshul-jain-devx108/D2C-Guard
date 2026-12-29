@@ -1,0 +1,14 @@
+{
+  "name": "d2c-guard",
+  "displayName": "D2C Guard",
+  "description": "Design-to-Code (D2C) & GitHub best-practices guardrail for any frontend project: enforces dev/test/main branching (cut from latest dev, align with dev before PR, raise PRs to dev), requires Figma/GitHub/Playwright companions, treats every Issue as a self-contained agent plan, enforces strict Design System vs. Feature Screen separation, prevents UI drift, and enables safe multi-agent parallel work.",
+  "version": "2.0.0",
+  "logo": "assets/logo.svg",
+  "homepage": "https://github.com/anshul-jain-devx108/D2C-Guard",
+  "repository": "https://github.com/anshul-jain-devx108/D2C-Guard",
+  "suggestedPrompts": [
+    "Draft a self-contained [DS · feat] issue plan for a reusable UI component",
+    "Check whether my planned PR mixes Design System and Feature Screen files",
+    "Set up GitHub issue templates, PR scope check, and labels for this repo"
+  ]
+}

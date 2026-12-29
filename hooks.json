@@ -1,0 +1,16 @@
+{
+  "ui-hygiene-check": {
+    "PreToolUse": [
+      {
+        "matcher": "write_file|edit_file",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node scripts/check-ui-hygiene.mjs",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

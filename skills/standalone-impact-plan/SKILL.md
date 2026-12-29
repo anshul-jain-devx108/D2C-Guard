@@ -1,0 +1,49 @@
+---
+name: standalone-impact-plan
+description: Create small, standalone, independent execution plans for any feature request or bugfix with explicit impact analysis, breaking-change assessment, root-cause fixes (zero jugaad, zero hardcoding), strict scope lock, and verification steps. Use before implementing any feature request, refactor, or bugfix.
+---
+
+# Standalone Impact Plan (ShipGuard)
+
+Before writing code for **any** feature request or bugfix, draft a small, self-contained plan so there are zero hidden side effects, zero breaking surprises, and zero quick hacks.
+
+## 1. Classify & Scope (Keep It Small & Independent)
+- **Type:** `feat` (new) vs. `fix` (bugfix / alignment) vs. `chore` (infra/docs)
+- **Layer:** `Design System` OR `Feature Screen` OR `Infra/Docs` — **never mix** in one plan.
+- If the request is large (> ~400 non-lockfile lines or touches multiple layers), **split it into small standalone plans** that can be reviewed, merged, and verified independently (e.g., Stage 1: Design PR `Refs #N` → Stage 2: Screen PR `Closes #N`).
+
+## 2. Impact Analysis (No Unaware Changes)
+List explicitly before editing:
+- **Affected Files (Allowed):** exact paths to create or modify.
+- **Out-of-Scope Files (Forbidden):** what must NOT be touched.
+- **Dependents:** other routes, components, API hooks, cache tags, or URL params affected by this change.
+
+## 3. Breaking Change Check
+State explicitly:
+- **Breaking Change:** `No` or `Yes`
+- If `Yes`: what breaks (props, API payload, route URL, token/theme, DB schema), who is impacted, and the **safe migration / backwards-compatibility plan**.
+
+## 4. Engineering Quality (Zero Jugaad · Zero Hardcoding)
+- **Root-cause fix only:** never patch symptoms with hacks (`as any`, `@ts-ignore`, arbitrary `setTimeout`, duplicated components, disabled lint rules).
+- **Reuse first:** inspect existing project primitives, helpers, and tokens before creating new ones.
+- **Zero hardcoding:** keep dropdown options, enums, KPIs, labels, and chart series backend-driven / config-driven. If an API contract or requirement is unclear, **Stop and Ask**.
+
+## 5. Verification & Rollback
+- **Static:** `typecheck`, `lint`, `build`, `check-pr-scope.mjs`, `check-ui-hygiene.mjs`.
+- **Visual/Runtime:** Playwright Light + Dark + key interactive states vs. approved Figma (`visual-qa-verify`).
+- **Rollback:** confirm the change is isolated on its own small branch so reverting it cleanly restores prior behavior.
+
+## Output Template (Compact Plan)
+```markdown
+### Plan: <Short Title>
+- **Issue / Type / Layer:** #<N> · feat|fix · DS|Screen|Infra
+- **Breaking Change:** No | Yes (<impact + handling>)
+- **Allowed Files:** ...
+- **Forbidden Files:** ...
+- **Dependents / Risks:** ...
+- **Steps:**
+  1. ...
+  2. ...
+- **Open Questions (Stop & Ask):** None | ...
+- **Verification:** tsc · lint · build · hygiene · Playwright (Light/Dark vs. Figma)
+```

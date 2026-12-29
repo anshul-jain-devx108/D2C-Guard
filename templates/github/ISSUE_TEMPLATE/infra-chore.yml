@@ -1,0 +1,39 @@
+name: "Infra / Config / Docs (Agent Plan)"
+description: "Self-contained plan for non-UI repository changes (store setup, lib helpers, CI workflows, configs, documentation)."
+title: "[Chore · Infra] <Topic>"
+labels: ["documentation"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        > **This Issue IS the Agent Execution Plan.** Do **not** mix UI components (`src/components/**`) or feature screens (`src/features/**`) into an infra/chore PR.
+
+  - type: textarea
+    id: goal
+    attributes:
+      label: 1. Goal & Rationale
+    validations:
+      required: true
+
+  - type: textarea
+    id: target_files
+    attributes:
+      label: 2. Exact Files Allowed to Touch (Scope Lock)
+      placeholder: |
+        - .github/**
+        - src/lib/** or src/store/**
+        - Do NOT touch: src/components/**, src/features/**, src/app/**
+    validations:
+      required: true
+
+  - type: textarea
+    id: plan_steps
+    attributes:
+      label: 3. Execution Plan & Verification
+      value: |
+        1. Cut branch `chore/<topic>` from latest base branch (`dev`).
+        2. Apply minimal scoped changes only.
+        3. Validate configs/YAML or run typecheck, lint, and build.
+        4. Open PR targeting base branch with `Closes #<number>`.
+    validations:
+      required: true

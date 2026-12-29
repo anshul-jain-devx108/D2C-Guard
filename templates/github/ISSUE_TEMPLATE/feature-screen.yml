@@ -1,0 +1,115 @@
+name: "Feature / Screen (Agent Plan)"
+description: "Self-contained plan for implementing a screen (feat) or fixing a screen bug (fix) using already-merged Design System components."
+title: "[Screen · feat|fix] <Module / Screen Name>"
+labels: ["feature-screen"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        > **This Issue IS the Agent Execution Plan.** Fill every section so any developer or AI agent can implement with zero assumptions.
+        > **Allowed paths ONLY:** `src/features/<module>/**`, `src/pages/**`, `src/app/<route>/**` (excluding `/design-system`).
+        > If a shared component/token is missing or broken, **open a separate `[DS · feat|fix]` issue & PR first**, merge it, then continue here.
+
+  - type: dropdown
+    id: work_type
+    attributes:
+      label: 1. Work Type (feat vs. fix)
+      options:
+        - "feat — New screen / new capability (branch: feat/<screen>, PR: feat(<screen>): ...)"
+        - "fix — Bugfix / layout or data mismatch (branch: fix/<screen>, PR: fix(<screen>): ...)"
+    validations:
+      required: true
+
+  - type: input
+    id: figma_links
+    attributes:
+      label: 2. Figma Source of Truth (Required)
+      placeholder: "https://www.figma.com/design/<fileKey>?node-id=..."
+    validations:
+      required: true
+
+  - type: input
+    id: route
+    attributes:
+      label: 3. Target Route
+      placeholder: "/settings"
+    validations:
+      required: true
+
+  - type: textarea
+    id: goal_and_journey
+    attributes:
+      label: 4. Goal & User Journey (or Repro Steps for fix)
+      placeholder: |
+        - User opens <route>
+        - User filters/searches/submits...
+        - For fix: Repro steps -> Current behavior -> Expected behavior
+    validations:
+      required: true
+
+  - type: textarea
+    id: api_contract
+    attributes:
+      label: 5. Backend API Contract & State
+      placeholder: |
+        - Endpoints (GET/POST/PATCH/DELETE):
+        - Cache invalidation tags:
+        - URL search params:
+        - Form validation fields:
+    validations:
+      required: true
+
+  - type: textarea
+    id: ds_dependencies
+    attributes:
+      label: 6. Existing Design-System Components Used (No Editing)
+      placeholder: |
+        - Consumes: <list existing merged components>
+        - Blocking [DS] issues (if any): None
+    validations:
+      required: true
+
+  - type: textarea
+    id: target_files
+    attributes:
+      label: 7. Exact Files Allowed to Touch (Scope Lock)
+      placeholder: |
+        - Create/Modify: src/features/<module>/**
+        - Create/Modify: src/app/<route>/page.tsx
+        - Do NOT touch: src/components/ui/**, src/components/shared/**, src/styles/**, globals.css
+    validations:
+      required: true
+
+  - type: textarea
+    id: plan_steps
+    attributes:
+      label: 8. Execution Plan (Step-by-Step)
+      value: |
+        1. Cut branch `feat/<screen>` or `fix/<screen>` from latest base branch (`dev`).
+        2. Inspect linked Figma node(s) (Light + Dark + modals) before coding.
+        3. Implement API slice/types -> validation schema -> screen components -> route page.
+        4. Run typecheck, lint, build, and attach Light + Dark + interactive state screenshots.
+    validations:
+      required: true
+
+  - type: textarea
+    id: stop_and_ask
+    attributes:
+      label: 9. Open Questions / Stop-and-Ask Guardrails
+      placeholder: "List ambiguities where the agent MUST stop and confirm before coding."
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: definition_of_done
+    attributes:
+      label: 10. Definition of Done (Verification)
+      options:
+        - label: "Uses real backend contracts (zero hardcoded mock data or enums)"
+          required: true
+        - label: "Zero edits to shared Design System files (src/components/**, src/styles/**, globals.css)"
+          required: true
+        - label: "Typecheck, lint, and production build pass with zero errors"
+          required: true
+        - label: "PR links this issue (Closes #<number>), includes Figma URL, and attaches Light + Dark screenshots"
+          required: true

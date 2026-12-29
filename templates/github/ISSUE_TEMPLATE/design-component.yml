@@ -1,0 +1,99 @@
+name: "Design / Shared Component (Agent Plan)"
+description: "Self-contained plan for a new reusable component/token (feat) or visual/bug fix (fix) — Design System files ONLY."
+title: "[DS · feat|fix] <Component Name>"
+labels: ["design-system"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        > **This Issue IS the Agent Execution Plan.** Fill every section so any developer or AI agent can implement with zero assumptions.
+        > **Allowed paths ONLY:** `src/components/ui/**`, `src/components/shared/**`, `src/styles/**`, `src/app/globals.css`, `src/app/design-system/**` (and `theme.*` / `tokens.*`).
+
+  - type: dropdown
+    id: work_type
+    attributes:
+      label: 1. Work Type (feat vs. fix)
+      options:
+        - "feat — New reusable component / variant / token (branch: ds/feat-<name>, PR: feat(ds): ...)"
+        - "fix — Bugfix / Figma alignment / a11y fix (branch: ds/fix-<name>, PR: fix(ds): ...)"
+    validations:
+      required: true
+
+  - type: input
+    id: figma_links
+    attributes:
+      label: 2. Figma Source of Truth (Required)
+      description: Exact Figma node URL(s) covering Light, Dark, and key states (default, hover, focus, active, disabled, error, loading).
+      placeholder: "https://www.figma.com/design/<fileKey>?node-id=..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: goal_and_context
+    attributes:
+      label: 3. Goal / Problem Statement
+      placeholder: |
+        - Summary:
+        - Current vs. Expected (if fix):
+        - Reused by (issue numbers / routes):
+    validations:
+      required: true
+
+  - type: textarea
+    id: target_files
+    attributes:
+      label: 4. Exact Files Allowed to Touch (Scope Lock)
+      placeholder: |
+        - Create/Modify: src/components/shared/<name>.tsx
+        - Preview: src/app/design-system/page.tsx
+        - Do NOT touch: src/features/**, src/pages/**, route pages
+    validations:
+      required: true
+
+  - type: textarea
+    id: component_spec
+    attributes:
+      label: 5. Design & API Spec (Zero Invention)
+      placeholder: |
+        - Props / TypeScript interface:
+        - Variants & States:
+        - Icons:
+        - Semantic tokens used (no raw hex / no manual dark: overrides):
+        - Accessibility (aria-label, keyboard nav, focus ring):
+    validations:
+      required: true
+
+  - type: textarea
+    id: plan_steps
+    attributes:
+      label: 6. Execution Plan (Step-by-Step)
+      value: |
+        1. Cut branch `ds/feat-<name>` or `ds/fix-<name>` from latest base branch (`dev`).
+        2. Inspect linked Figma node(s) (Light + Dark) and existing primitives before coding.
+        3. Implement/update ONLY the files listed in Section 4.
+        4. Add/update live preview on the design-system showcase page.
+        5. Run typecheck, lint, build, and attach Light + Dark screenshots.
+    validations:
+      required: true
+
+  - type: textarea
+    id: stop_and_ask
+    attributes:
+      label: 7. Open Questions / Stop-and-Ask Guardrails
+      placeholder: "List ambiguities where the agent MUST stop and confirm before coding."
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: definition_of_done
+    attributes:
+      label: 8. Definition of Done (Verification)
+      options:
+        - label: "Uses semantic design tokens only (no raw hex or manual dark: overrides)"
+          required: true
+        - label: "Previewed and verified in Light + Dark modes"
+          required: true
+        - label: "Typecheck, lint, and production build pass with zero errors"
+          required: true
+        - label: "PR links this issue (Closes #<number>), includes Figma URL, and has zero Screen/Feature file edits"
+          required: true

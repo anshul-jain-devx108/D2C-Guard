@@ -1,0 +1,14 @@
+{
+  "extends": ["stylelint-config-standard"],
+  "rules": {
+    "color-no-hex": true,
+    "declaration-no-important": true,
+    "scale-unlimited/declaration-strict-value": [
+      ["/color$/", "background-color", "border-color", "font-size", "border-radius"],
+      {
+        "ignoreValues": ["transparent", "currentColor", "inherit", "none", "0"]
+      }
+    ]
+  },
+  "ignoreFiles": ["**/tokens.*", "**/globals.css", "**/theme.*"]
+}

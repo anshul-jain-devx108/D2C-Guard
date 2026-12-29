@@ -1,0 +1,46 @@
+name: Issue Figma Link Check
+
+on:
+  issues:
+    types: [opened, edited, reopened]
+
+permissions:
+  issues: write
+
+jobs:
+  check-issue-figma-link:
+    name: Require Figma Link on Issues
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify Figma link in issue body
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const issue = context.payload.issue;
+            const body = issue.body || "";
+            const labels = (issue.labels || []).map((l) => l.name.toLowerCase());
+            const hasFigmaLink = /https:\/\/(www\.)?figma\.com\/(design|file)\//i.test(body);
+
+            if (!hasFigmaLink) {
+              await github.rest.issues.addLabels({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: issue.number,
+                labels: ["missing-figma"],
+              });
+              core.info(`Added 'missing-figma' label to issue #${issue.number}.`);
+              return;
+            }
+
+            if (labels.includes("missing-figma")) {
+              try {
+                await github.rest.issues.removeLabel({
+                  owner: context.repo.owner,
+                  repo: context.repo.repo,
+                  issue_number: issue.number,
+                  name: "missing-figma",
+                });
+              } catch {}
+            }
+
+            core.info(`Issue #${issue.number} includes a valid Figma link.`);

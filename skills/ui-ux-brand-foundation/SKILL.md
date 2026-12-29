@@ -1,0 +1,45 @@
+---
+name: ui-ux-brand-foundation
+description: Guide thoughtful UI/UX, branding, color/theme picking, typography, icon selection, and clean anti-bloat spacing before designing any web kit, Figma component, or screen. Never invent random colors, jargon, or crowded layouts without designer/developer choice.
+---
+
+# UI/UX & Brand Foundation (ShipGuard)
+
+Use this skill whenever starting a new frontend project, building a web/UI kit, picking a theme, or designing a new Figma screen.
+
+## 1. Brand, Domain & User Discovery (Ask First)
+Never jump straight into Figma frames or CSS tokens without understanding the product. Confirm first:
+- **Domain & Purpose:** What problem does this product solve (e.g., B2B ops, fintech, healthcare, consumer app)?
+- **Target Users:** Who uses it daily, on what devices, and under what pressure (calm desktop review vs. fast field/mobile actions)?
+- **Brand Tone:** 2–3 adjectives (e.g., *calm, trustworthy, crisp* vs. *bold, energetic, playful*).
+- **References:** Any existing brand logo, colors, or products they admire?
+
+## 2. Color & Theme Picker (Never Invent Colors Silently)
+Always present **2–3 curated, accessible theme options** and let the developer/designer pick before locking variables:
+- Define **semantic roles** (never random one-off hex codes):
+  - `background`, `card` / `surface`, `popover`, `border`, `input`
+  - `foreground`, `muted-foreground`
+  - `primary` / `primary-foreground`, `accent` / `accent-foreground`
+  - `success`, `warning`, `destructive`, `info`
+  - `chart-1..5` (only if the product needs data visualizations)
+- Show **both Light and Dark mode** contrast pairs (aim for WCAG AA ≥ 4.5:1 for body text).
+- Once picked, lock them as Figma Variables + CSS semantic tokens inside the project's canonical UI Kit.
+
+## 3. Typography & Iconography Lock
+- **Fonts:** Recommend 1 clean primary sans font (+ 1 monospace font **strictly** for IDs, codes, hashes, shortcuts). Enable `tabular-nums` on KPIs, tables, and currency values.
+- **Type Scale:** Keep hierarchy tight and legible (Page Title, Section Heading, Body, Caption/Meta).
+- **Icons:** Discuss and lock **one single icon library** and **one stroke style** across the entire project. Never mix icon packs.
+
+## 4. Clean UX, Spacing & Anti-Bloat Rules
+- **No bulky screens:** Leave breathing room. Follow a consistent **4px / 8px spacing scale** with balanced card padding, row height, and section gaps.
+- **Progressive disclosure:** Keep headers and toolbars calm — tuck secondary filters, column controls, and advanced options into clean popovers, drawers, or modals instead of piling buttons inline.
+- **Zero jargon & zero filler copy:** Write plain, human labels matching the user's domain. Do **not** add invented subtitles, redundant helper banners, duplicate CTAs, or unrequested badges.
+- **One clear primary action** per view/modal so the user's eye knows immediately where to go.
+- **Real states required:** Always account for `default`, `hover`, `focus`, `disabled`, `loading` (skeleton), `empty`, and `error` states.
+
+## 5. Web Kit Build Order (Lock Before Screens)
+1. **Brand & Theme Choice** → developer/designer selects palette, fonts, and icon pack.
+2. **Tokens & Variables** → Light + Dark semantic tokens in Figma and CSS.
+3. **Core Primitives** → Button, Input, Select, Checkbox/Switch, Badge, Card, Alert, Dialog, Popover, Table, Tabs, ToggleGroup, Skeleton, Empty state.
+4. **Live Showcase** → preview all primitives side-by-side in Light + Dark for explicit approval.
+5. **Screens** → compose screens strictly from the approved kit (`figma-design-governance`).

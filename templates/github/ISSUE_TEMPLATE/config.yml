@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Figma Source of Truth
+    url: https://www.figma.com
+    about: Replace this URL with your project's Figma design file before merging.

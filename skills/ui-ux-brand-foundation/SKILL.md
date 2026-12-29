@@ -26,7 +26,7 @@ Always present **2–3 curated, accessible theme options** and let the developer
 - Once picked, lock them as Figma Variables + CSS semantic tokens inside the project's canonical UI Kit.
 
 ## 3. Typography & Iconography Lock
-- **Fonts:** Recommend 1 clean primary sans font (+ 1 monospace font **strictly** for IDs, codes, hashes, shortcuts). Enable `tabular-nums` on KPIs, tables, and currency values.
+- **Fonts:** Use **1 clean primary sans** for dense apps/dashboards (or **up to 2 distinct Google Fonts** for heading + body contrast on editorial/marketing sites) + **1 monospace strictly** for IDs, codes, hashes, and shortcuts. Load only needed weights and enable `tabular-nums` on KPIs, tables, and currency values. See `typography-standards` for the full scale, pairing, glyph & accessibility rules.
 - **Type Scale:** Keep hierarchy tight and legible (Page Title, Section Heading, Body, Caption/Meta).
 - **Icons:** Discuss and lock **one single icon library** and **one stroke style** across the entire project. Never mix icon packs.
 

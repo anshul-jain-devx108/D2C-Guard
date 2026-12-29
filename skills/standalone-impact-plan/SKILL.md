@@ -13,8 +13,9 @@ Ensure **shared understanding** across user, designer, developer, and stakeholde
 - **Who?** Target users *and* business stakeholders who need to benefit.
 - **Value Loop:** Design the 4-step cycle explicitly — **(1) Perceive value** → **(2) Act & get proof/confirmation** → **(3) Repeat to build trust** → **(4) Critical action / ROI** (signup, purchase, share, time/cost saved).
 - **Measurable Success:** Ask *"What must be true 90 days after launch?"* — pin to a concrete metric (usually making money, saving money, or efficiency), never vague goals like *"make it successful"*.
-- **Realistic Constraints:** Time, budget, people, and tech stack — **feasibility** (*can we build it?*) and **viability** (*can we maintain and grow it?*).
-- **Specific Audience & Differentiation:** Define the *exact* target user + the compelling pain/experience that makes them care, and note **direct competitors & indirect substitutes** so essentials stay on par while differentiators stand out.
+- **Realistic Constraints:** Time, budget, people, existing/locked tech stack, and **decision-maker alignment** (resolve conflicting stakeholder goals early). Evaluate **feasibility** (*can we build it?*) and **viability** (*can we maintain and grow it?*).
+- **Industry & Regulatory Check:** Confirm domain terminology, compliance/privacy rules (e.g., healthcare, fintech, GDPR), tone of voice, and the right **show-vs-tell ratio** (visuals for consumer/editorial vs. data/facts for B2B ops) *before* designing.
+- **Specific Audience & Differentiation:** Define the *exact* target user + compelling pain/experience. Never accept *"we have no competition"* — identify top **direct & indirect competitors**, why users choose them, and how this offering differs.
 - **Content Ownership (Not Just Specs):** Confirm where real data, copy, metrics, images, and media come from, who creates them, and who approves them (never leave placeholders ambiguous).
 - **Align Mental Models — Write It Down:** Different roles picture different results even when everyone says *"agreed"*. Capture agreed decisions concisely in the Issue/plan so every human and agent shares the exact same picture (*lean = meaningful docs, not zero docs*).
 

@@ -94,6 +94,7 @@ Always present **2–3 curated, accessible theme options** and let the developer
 - **Color:** Same color = same status/role (reserve primary accent for clickable/primary actions, never decorative badges).
 - **Size:** Same size = equal hierarchy (keep peer headers, KPI labels, and sibling button heights consistent).
 - **Shape:** Same corner radius = same component type (pills for status/tags, rounded rectangles for buttons/inputs/cards, circles for avatars/icon buttons).
+- **Concentric corner radius:** Lock one radius personality across the product (sharp `0`, medium, or large) and apply **`outerRadius = innerRadius + padding`** on nested cards, images, and modals so curves stay visually parallel (e.g., `16px` card padding + `8px` inner image radius → `24px` outer card radius).
 - **Litmus test:** If two elements do *different* things, differentiate at least one of color/size/shape; if they do the *same* thing, match all three.
 
 ## 12. Law of Proximity (Spacing Systems & Grids)

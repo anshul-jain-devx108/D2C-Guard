@@ -11,7 +11,7 @@
 [![Version](https://img.shields.io/badge/version-2.1.0-DF9332?style=flat-square&labelColor=16181D)](https://github.com/anshul-jain-devx108/D2C-Guard)
 [![License: MIT](https://img.shields.io/badge/license-MIT-22A05A?style=flat-square&labelColor=16181D)](LICENSE)
 [![Harnesses](https://img.shields.io/badge/works_with-Antigravity%20|%20Claude%20|%20Cursor%20|%20Codex-3B82F6?style=flat-square&labelColor=16181D)](#install)
-[![Self Tests](https://img.shields.io/badge/tests-34%2F34_passing-22A05A?style=flat-square&labelColor=16181D)](#self-tests)
+[![Self Tests](https://img.shields.io/badge/tests-35%2F35_passing-22A05A?style=flat-square&labelColor=16181D)](#self-tests)
 
 </div>
 
@@ -104,7 +104,7 @@ node /path/to/D2C-Guard/scripts/init-guard.mjs \
 
 ## What's Included
 
-- **9 Skills:** `frontend-pr-guard` · `setup-github-guide` · `standalone-impact-plan` · `ui-ux-brand-foundation` · `ui-kit-discovery` · `typography-standards` · `figma-design-governance` · `figma-code-sync` · `visual-qa-verify`
+- **10 Skills:** `frontend-pr-guard` · `setup-github-guide` · `standalone-impact-plan` · `information-architecture` · `ui-ux-brand-foundation` · `ui-kit-discovery` · `typography-standards` · `figma-design-governance` · `figma-code-sync` · `visual-qa-verify`
 - **5 Reviewer Subagents:** `ux-critique-reviewer` · `pr-scope-reviewer` · `visual-qa-reviewer` · `design-drift-auditor` · `merge-request-reviewer`
 - **Live Hooks (Dual-Format):** `hooks/hooks.json` (Claude Code `Write|Edit`) + `hooks.json` (Antigravity `write_file|edit_file`) → `scripts/check-ui-hygiene.mjs` (flags 3/4/6/8-digit `#hex`, `rgb()`/`hsl()`, manual `dark:` overrides, hardcoded `MOCK_`/`DUMMY_` arrays, including `.css` files; fails open on unexpected input)
 - **Shared Rules Module:** `scripts/lib/scope-rules.mjs` (single source of truth for layer classification, issue/Figma link checks, and lockfile filtering)

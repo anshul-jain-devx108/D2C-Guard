@@ -4,7 +4,8 @@ import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { loadConfig } from "./lib/config.mjs";
 
-const UI_FILE_RE = /\.(tsx|jsx|ts|js|css)$/i;
+const UI_FILE_RE = /\.(tsx|jsx|ts|js|css|scss|sass|less|vue|svelte)$/i;
+const STYLE_FILE_RE = /\.(css|scss|sass|less)$/i;
 const SKIP_PATH_RE =
   /(?:^|[\\/])(?:globals\.css|tokens?\.(?:ts|tsx|js|jsx|css|json)|theme\.(?:ts|tsx|js|jsx|css|json))(?:$)|(?:^|[\\/])(?:node_modules|\.next|dist|build)(?:[\\/]|$)/i;
 const IN_SCOPE_RE = /(^|[\\/])src[\\/](components|features|pages|screens|views|routes|app|styles)[\\/]/i;
@@ -50,7 +51,7 @@ function stripCssSelectorHeads(text) {
 
 export function scanText(text, filePath = "", config = {}) {
   const cleaned = stripCodeComments(text);
-  const isCss = /\.css$/i.test(filePath);
+  const isCss = STYLE_FILE_RE.test(filePath);
   const cssCleaned = isCss ? stripCssSelectorHeads(cleaned) : cleaned;
   const allowHex = new Set(
     (config.hygiene?.allowHex || []).map((h) => String(h).toLowerCase())

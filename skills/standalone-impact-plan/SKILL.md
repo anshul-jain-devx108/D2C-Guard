@@ -11,8 +11,8 @@ Before writing code for **any** feature request or bugfix, draft a small, self-c
 Ensure **shared understanding** across user, designer, developer, and stakeholders before investing effort. Confirm:
 - **Why?** What real problem does this solve, and why does it matter?
 - **Who?** Target users *and* business stakeholders who need to benefit.
-- **Value Loop:** What value goes out to users, and what value comes back to the product/business?
-- **Measurable Success:** A concrete, trackable metric or event (e.g., *X signups, task completion rate, reduced errors*) — never vague goals like *"make it successful"*.
+- **Value Loop:** Design the 4-step cycle explicitly — **(1) Perceive value** → **(2) Act & get proof/confirmation** → **(3) Repeat to build trust** → **(4) Critical action / ROI** (signup, purchase, share, time/cost saved).
+- **Measurable Success:** Ask *"What must be true 90 days after launch?"* — pin to a concrete metric (usually making money, saving money, or efficiency), never vague goals like *"make it successful"*.
 - **Realistic Constraints:** Time, budget, people, and tech stack — **feasibility** (*can we build it?*) and **viability** (*can we maintain and grow it?*).
 - **Specific Audience & Differentiation:** Define the *exact* target user + the compelling pain/experience that makes them care, and note **direct competitors & indirect substitutes** so essentials stay on par while differentiators stand out.
 - **Content Ownership (Not Just Specs):** Confirm where real data, copy, metrics, images, and media come from, who creates them, and who approves them (never leave placeholders ambiguous).

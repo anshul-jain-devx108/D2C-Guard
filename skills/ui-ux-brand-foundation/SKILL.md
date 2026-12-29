@@ -37,7 +37,19 @@ Always present **2–3 curated, accessible theme options** and let the developer
 - **One clear primary action** per view/modal so the user's eye knows immediately where to go.
 - **Real states required:** Always account for `default`, `hover`, `focus`, `disabled`, `loading` (skeleton), `empty`, and `error` states.
 
-## 5. Web Kit Build Order (Lock Before Screens)
+## 5. Jakob's Law (Familiarity Over Reinvention)
+*Users spend most of their time on other products — they expect yours to work the same way.*
+- **Match established mental models:** Reuse proven interaction patterns instead of inventing novel navigation, form controls, or table mechanics.
+- **Keep standard elements predictable:**
+  - Top-left logo/brand mark returns to Home / Dashboard.
+  - Search uses a magnifying glass icon (and `⌘K` / `Ctrl+K` where supported).
+  - Primary and Cancel buttons stay in consistent positions across all modals and forms.
+  - Destructive actions use recognizable icons/labels (trash icon, explicit confirmation).
+  - `Escape` closes dialogs/popovers; standard tab order and keyboard focus work everywhere.
+- **Lower cognitive load:** Innovate on your **product's core workflow and data**, not on how buttons, dropdowns, filters, or pagination behave.
+- **Ease transitions when redesigning:** If a major workflow truly must change from familiar conventions, explain the change with clear cues, roll it out gradually, and preserve an easy path to revert or compare where practical.
+
+## 6. Web Kit Build Order (Lock Before Screens)
 1. **Brand & Theme Choice** → developer/designer selects palette, fonts, and icon pack.
 2. **Tokens & Variables** → Light + Dark semantic tokens in Figma and CSS.
 3. **Core Primitives** → Button, Input, Select, Checkbox/Switch, Badge, Card, Alert, Dialog, Popover, Table, Tabs, ToggleGroup, Skeleton, Empty state.

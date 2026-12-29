@@ -49,7 +49,15 @@ Always present **2–3 curated, accessible theme options** and let the developer
 - **Lower cognitive load:** Innovate on your **product's core workflow and data**, not on how buttons, dropdowns, filters, or pagination behave.
 - **Ease transitions when redesigning:** If a major workflow truly must change from familiar conventions, explain the change with clear cues, roll it out gradually, and preserve an easy path to revert or compare where practical.
 
-## 6. Web Kit Build Order (Lock Before Screens)
+## 6. Hick's Law (Choice & Limitation)
+*Decision time increases logarithmically with the number and complexity of choices.*
+- **Limit competing actions:** Keep **one clear primary CTA** per view, card, or modal; tuck secondary or rare actions into a `...` menu or popover.
+- **Chunk & categorize:** Group long menus, settings, or dropdowns into clear labeled sections so users scan groups instead of reading every item.
+- **Smart defaults:** Pre-select the most common option (e.g., default timeframe, page size, or recommended plan) to cut unnecessary decisions.
+- **Split complex flows:** Break massive forms into focused multi-step wizards rather than one overwhelming page.
+- **Keep essentials visible:** Limit *competing* and *low-frequency* choices — never bury high-frequency actions behind deep menus.
+
+## 7. Web Kit Build Order (Lock Before Screens)
 1. **Brand & Theme Choice** → developer/designer selects palette, fonts, and icon pack.
 2. **Tokens & Variables** → Light + Dark semantic tokens in Figma and CSS.
 3. **Core Primitives** → Button, Input, Select, Checkbox/Switch, Badge, Card, Alert, Dialog, Popover, Table, Tabs, ToggleGroup, Skeleton, Empty state.

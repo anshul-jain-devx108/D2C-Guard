@@ -29,11 +29,21 @@ On Windows PowerShell:
 git clone https://github.com/anshul-jain-devx108/D2C-Guard.git "$env:USERPROFILE\.gemini\config\plugins\d2c-guard"
 ```
 
-### Claude Code / Cursor / Codex
-This repository ships native manifests for all 3 harnesses:
-- `.claude-plugin/plugin.json`
+### Claude Code
+```bash
+claude plugin marketplace add anshul-jain-devx108/D2C-Guard
+claude plugin install d2c-guard
+```
+Ships `.claude-plugin/marketplace.json`, `.claude-plugin/plugin.json`, and `hooks/hooks.json` (`Write|Edit` matcher with `${CLAUDE_PLUGIN_ROOT}` and Claude Code `hookSpecificOutput` format).
+
+### Cursor · Codex
+Native manifests included:
 - `.cursor-plugin/plugin.json`
 - `.codex-plugin/plugin.json`
+
+### Modular Adoption (Optional)
+- **Zero network calls / zero telemetry:** all scripts run strictly locally using Node built-ins.
+- **Standalone CI option:** if your team already uses another UI/UX tool (e.g. Hallmark) or a different branching model, you can adopt **only** `templates/github/workflows/pr-scope-check.yml` and the PR/Issue templates without installing the full plugin.
 
 ### Bootstrap Any Frontend Repository
 From the root of your target frontend repo:
@@ -58,7 +68,8 @@ node /path/to/D2C-Guard/scripts/init-guard.mjs \
 ## What's Included
 - **8 Skills:** `frontend-pr-guard`, `setup-github-guide`, `standalone-impact-plan`, `ui-ux-brand-foundation`, `ui-kit-discovery`, `figma-design-governance`, `figma-code-sync`, `visual-qa-verify`
 - **4 Subagents:** `pr-scope-reviewer`, `visual-qa-reviewer`, `design-drift-auditor`, `merge-request-reviewer`
-- **Live Hook:** `hooks.json` + `scripts/check-ui-hygiene.mjs` (flags raw hex, manual `dark:` overrides, hardcoded `MOCK_`/`DUMMY_` arrays)
+- **Live Hooks (Dual-Format):** `hooks/hooks.json` (Claude Code `Write|Edit`) + `hooks.json` (Antigravity `write_file|edit_file`) → `scripts/check-ui-hygiene.mjs` (flags 3/4/6/8-digit `#hex`, `rgb()`/`hsl()`, manual `dark:` overrides, hardcoded `MOCK_`/`DUMMY_` arrays, including `.css` files; fails open on unexpected input)
+- **Shared Rules Module:** `scripts/lib/scope-rules.mjs` (single source of truth for layer classification, issue/Figma link checks, and lockfile filtering)
 - **6 Scripts:** `init-guard.mjs`, `check-companions.mjs`, `check-pr-scope.mjs`, `check-ui-hygiene.mjs`, `check-design-drift.mjs`, `self-test.mjs`
 - **Templates:** `.github/` (3 agent-plan issue templates, `config.yml`, PR template, `CODEOWNERS`, `pr-scope-check.yml`, `issue-figma-check.yml`, `visual-regression.yml`), `design-system/` (`tokens.json`, `COMPONENT_DOC_TEMPLATE.md`), `lint/stylelintrc.json`, `repo/` (`CONTRIBUTING.md`, `README.md`)
 

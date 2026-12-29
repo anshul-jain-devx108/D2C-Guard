@@ -1,6 +1,6 @@
 # Contributing Guide
 
-This repository uses **ShipGuard** conventions so developers and AI agents can work in parallel without mixing concerns or breaking production.
+This repository uses **D2C Guard** conventions so developers and AI agents can work in parallel without mixing concerns or breaking production.
 
 ## 1. Branching Strategy (`dev` → `test` → `main`)
 - **`dev`** — Active integration branch. **All feature, fix, and design-system PRs target `dev`.**

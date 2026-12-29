@@ -3,7 +3,7 @@ name: ui-ux-brand-foundation
 description: Guide thoughtful UI/UX, branding, color/theme picking, typography, icon selection, and clean anti-bloat spacing before designing any web kit, Figma component, or screen. Never invent random colors, jargon, or crowded layouts without designer/developer choice.
 ---
 
-# UI/UX & Brand Foundation (ShipGuard)
+# UI/UX & Brand Foundation (D2C Guard)
 
 Use this skill whenever starting a new frontend project, building a web/UI kit, picking a theme, or designing a new Figma screen.
 

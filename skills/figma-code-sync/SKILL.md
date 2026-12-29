@@ -3,7 +3,7 @@ name: figma-code-sync
 description: Detect and resolve drift between the Figma design library and production React/Storybook code (tokens, spacing, variants, states, and one-off components) using a sync manifest, non-destructive Figma versioning, and dedicated [DS · feat|fix] PRs.
 ---
 
-# Figma ↔ Code Sync & Drift Prevention (ShipGuard)
+# Figma ↔ Code Sync & Drift Prevention (D2C Guard)
 
 Prevent Figma and production code (React / Storybook / `/design-system`) from diverging over time.
 
@@ -27,7 +27,7 @@ Maintain a lightweight manifest mapping each Figma component/token group to its 
 
 ## 2. Drift Detection Workflow
 Run before major releases or whenever Figma components/tokens change:
-1. Run `node "$env:USERPROFILE\.gemini\config\plugins\shipguard\scripts\check-design-drift.mjs"` to spot unmapped components or stale entries.
+1. Run `node "$env:USERPROFILE\.gemini\config\plugins\d2c-guard\scripts\check-design-drift.mjs"` to spot unmapped components or stale entries.
 2. Invoke `design-drift-auditor` to compare Figma variables, spacing/padding, variants, and states against the React/Storybook implementation.
 3. Classify every mismatch:
    - **Token drift:** color, radius, spacing, font, stroke mismatch

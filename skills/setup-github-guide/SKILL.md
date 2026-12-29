@@ -3,7 +3,7 @@ name: setup-github-guide
 description: Step-by-step guide to set up GitHub best practices on any frontend repository using Guard: copy templates, create maintainability labels, configure CODEOWNERS, enable branch protection, and verify CI guardrails. Use when setting up or hardening a frontend repo on GitHub.
 ---
 
-# Frontend GitHub Setup Guide (ShipGuard)
+# Frontend GitHub Setup Guide (D2C Guard)
 
 Follow these steps to set up any new or existing frontend repository with strict Design System vs. Feature Screen separation, Issue-First planning, Figma links, and auto-labelling.
 
@@ -11,7 +11,7 @@ Follow these steps to set up any new or existing frontend repository with strict
 Run the bundled preflight check:
 
 ```powershell
-node "$env:USERPROFILE\.gemini\config\plugins\shipguard\scripts\check-companions.mjs"
+node "$env:USERPROFILE\.gemini\config\plugins\d2c-guard\scripts\check-companions.mjs"
 ```
 
 - **`figma` plugin (REQUIRED):** Must be installed & connected for all frontend development (source of truth for UI, tokens, and screens). If missing, ask the user to install/enable it in **Plugins Manager**.
@@ -40,7 +40,7 @@ node "<guard-plugin-path>/scripts/init-guard.mjs" \
 On Windows PowerShell (default user install path):
 
 ```powershell
-node "$env:USERPROFILE\.gemini\config\plugins\shipguard\scripts\init-guard.mjs" `
+node "$env:USERPROFILE\.gemini\config\plugins\d2c-guard\scripts\init-guard.mjs" `
   --owner @your-github-handle `
   --figma "https://www.figma.com/design/<fileKey>" `
   --labels `
@@ -71,7 +71,7 @@ Go to **GitHub → Settings → Branches → Add branch protection rule** for `d
 Developers and AI agents can check their branch locally before opening a PR:
 
 ```bash
-node "$env:USERPROFILE\.gemini\config\plugins\shipguard\scripts\check-pr-scope.mjs" --base dev
+node "$env:USERPROFILE\.gemini\config\plugins\d2c-guard\scripts\check-pr-scope.mjs" --base dev
 ```
 
 Catches:

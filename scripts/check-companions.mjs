@@ -9,12 +9,26 @@ function hasPlugin(name) {
   return fs.existsSync(path.join(PLUGINS_DIR, name, "plugin.json"));
 }
 
+function hasSkill(name) {
+  const candidates = [
+    path.join(process.cwd(), ".agents", "skills", name, "SKILL.md"),
+    path.join(process.cwd(), ".claude", "skills", name, "SKILL.md"),
+    path.join(process.cwd(), ".cursor", "skills", name, "SKILL.md"),
+    path.join(os.homedir(), ".agents", "skills", name, "SKILL.md"),
+    path.join(os.homedir(), ".claude", "skills", name, "SKILL.md"),
+    path.join(os.homedir(), ".cursor", "skills", name, "SKILL.md"),
+    path.join(os.homedir(), ".gemini", "config", "skills", name, "SKILL.md"),
+  ];
+  return candidates.some((p) => fs.existsSync(p));
+}
+
 const figmaInstalled = hasPlugin("figma");
 const githubInstalled = hasPlugin("github");
 const playwrightInstalled =
   hasPlugin("playwright") ||
   fs.existsSync(path.join(process.cwd(), "node_modules", "playwright")) ||
   fs.existsSync(path.join(process.cwd(), "node_modules", "@playwright", "test"));
+const vercelReactBestPracticesInstalled = hasSkill("vercel-react-best-practices");
 
 console.log(`Checking D2C Guard required companions in ${PLUGINS_DIR}\n`);
 
@@ -44,6 +58,14 @@ if (playwrightInstalled) {
   missing.push("playwright");
 }
 
+if (vercelReactBestPracticesInstalled) {
+  console.log("  [OK]   vercel-react-best-practices (REQUIRED — React/Next.js performance rules)");
+} else {
+  console.error("  [FAIL] vercel-react-best-practices (MISSING — REQUIRED)");
+  console.error("         Install via: npx skills add vercel-labs/agent-skills --skill vercel-react-best-practices");
+  missing.push("vercel-react-best-practices");
+}
+
 console.log("");
 
 if (missing.length > 0) {
@@ -51,4 +73,4 @@ if (missing.length > 0) {
   process.exit(1);
 }
 
-console.log("RESULT: Ready — Figma, GitHub, and Playwright are all available.");
+console.log("RESULT: Ready — Figma, GitHub, Playwright, and vercel-react-best-practices are all available.");

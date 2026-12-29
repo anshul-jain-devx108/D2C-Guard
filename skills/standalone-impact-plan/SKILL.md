@@ -7,26 +7,16 @@ description: Create small, standalone, independent execution plans for any featu
 
 Before writing code for **any** feature request or bugfix, draft a small, self-contained plan so there are zero hidden side effects, zero breaking surprises, and zero quick hacks.
 
-## 0. Define Strategy & Priority First (Before Designing or Coding)
-Ensure **shared understanding** across user, designer, developer, and stakeholders before investing effort. Confirm:
-- **Why?** What real problem does this solve, and why does it matter?
-- **Who?** Target users *and* business stakeholders who need to benefit.
-- **Value Loop:** Design the 4-step cycle explicitly — **(1) Perceive value** → **(2) Act & get proof/confirmation** → **(3) Repeat to build trust** → **(4) Critical action / ROI** (signup, purchase, share, time/cost saved).
-- **Measurable Success:** Ask *"What must be true 90 days after launch?"* — pin to a concrete metric (usually making money, saving money, or efficiency), never vague goals like *"make it successful"*.
-- **Realistic Constraints:** Time, budget, people, existing/locked tech stack, and **decision-maker alignment** (resolve conflicting stakeholder goals early). Evaluate **feasibility** (*can we build it?*) and **viability** (*can we maintain and grow it?*).
-- **Industry & Regulatory Check:** Confirm domain terminology, compliance/privacy rules (e.g., healthcare, fintech, GDPR), tone of voice, and the right **show-vs-tell ratio** (visuals for consumer/editorial vs. data/facts for B2B ops) *before* designing.
-- **Specific Audience & Differentiation:** Define the *exact* target user + compelling pain/experience. Never accept *"we have no competition"* — identify top **direct & indirect competitors**, why users choose them, and how this offering differs.
-- **Process-First Discovery (Open-Ended Questions):** Ask unbiased, non-leading questions focused on **workflows & friction** (never assume you're the user). Adapt to context: **B2B** (job roles, daily tasks, bottlenecks, connected systems) vs. **B2C** (motivation, frequency, what task they avoid/hate most, and what they do *before, during, and after* — nothing is used in a vacuum).
-- **Decision Path (Progressive Disclosure Map):** Before laying out screens, map left-to-right only what the user needs **at each step** to move forward: **Purpose** (*why they came*) → **Context/Details** (*cost, features, workflow*) → **Trust/Proof** (*reviews, confirmation, preview*) → **Action** (*convert/submit*). Anything not needed for the next step is noise — defer it behind links, tabs, popovers, or later steps.
-- **Generate Requirements (Don't Just Take Orders):** Requirements are *needs & questions* — **not** pre-baked features. Separate **(1) what users say they need** *(verify — people mispredict behavior)*, **(2) what they actually need** *(root cause, not symptom)*, and **(3) what they don't know they need** *(focus on the desired **outcome**, not the tool — "a ¼-inch hole, not a ¼-inch drill")*. Remember: convenience beats best practice, so design the path of least resistance.
-- **Content Ownership (Not Just Specs):** Confirm where real data, copy, metrics, images, and media come from, who creates them, and who approves them (never leave placeholders ambiguous).
-- **Align Mental Models — Write It Down:** Different roles picture different results even when everyone says *"agreed"*. Capture agreed scope, **shared naming** (so everyone calls the same flow by the same name), and **explicit approvals** concisely in the Issue/plan — anything not written down is out of scope (*lean = meaningful docs, not zero docs; eliminates excuses and scope creep*).
-- **Silence Equals Agreement (Speak Up Early):** Never stay quiet about missing edge cases, eligibility rules, contradictions, or unrealistic scope. Flag any risk, impossibility, or ambiguity explicitly under **Open Questions** *before* designing or coding.
+## 0. Define Strategy & Priority First (New Features / Screens)
+> **Fast path:** For small bugfixes, alignments, or chores, **skip §0 and start at §1**.
 
-Prioritize every proposed feature on **Importance × Feasibility/Viability**:
-- **High × High (*Include or Die*):** Invest most UX/design/engineering craft here.
-- **Medium:** Accommodate cleanly without over-engineering — sometimes *"done"* beats *"perfect"*.
-- **Low × Low:** **Scrap** (new product) or **defer** to a later release (existing product) immediately.
+Before designing a new feature/screen, confirm:
+- **Why, Who & 90-Day Metric:** Real problem, exact target users + stakeholders, and one measurable success metric (revenue, cost saved, or efficiency).
+- **UX Value Loop & Decision Path:** *Perceive value → Act & confirm → Repeat (trust) → ROI*. Surface only what's needed for the very next step (defer everything else).
+- **3 Requirement Types & Outcome Focus:** Separate what users *say*, *actually need* (root cause), and *don't know they need* (outcome over tool — *"¼-inch hole, not ¼-inch drill"*).
+- **Constraints, Competition & Ownership:** Check locked tech, regulatory/privacy rules, tone, **show-vs-tell ratio**, direct/indirect competitors, and who creates/approves real content.
+- **Align & Speak Up:** Ask open-ended process questions (B2B workflow vs. B2C friction), write agreed scope/names/approvals concisely, and **flag any risk or missing edge case immediately** (*silence = agreement*).
+- **Priority (`Importance × Feasibility/Viability`):** *High×High* (invest craft) · *Medium* (ship cleanly) · *Low×Low* (cut or defer).
 
 ## 1. Classify & Scope (Keep It Small & Independent)
 - **Type:** `feat` (new) vs. `fix` (bugfix / alignment) vs. `chore` (infra/docs)

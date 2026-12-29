@@ -139,7 +139,41 @@ Always present **2–3 curated, accessible theme options** and let the developer
   - `1.333` (Perfect Fourth) — bold marketing hero pages
 - **Round to clean tokens** mapped to semantic roles (`display`, `h1`, `h2`, `h3`, `body`, `body-sm`, `caption`), pairing tighter line-height/tracking on large headings and comfortable leading (`1.5`) on body text. Use CSS `clamp()` for smooth fluid heading scaling across breakpoints.
 
-## 19. Web Kit Build Order (Lock Before Screens)
+## 19. Real-World Mental Models & Internal Consistency (Nielsen Heuristics)
+- **Match the real world:** Use domain words, metaphors, and icons users already know from offline work (e.g., *Invoice, Depot, Inbox, Archive*) — never internal database/code jargon (`tbl_usr_ref`, `flag_active`).
+- **Consistency is key:** Keep the same **label, icon, placement, and behavior** for the same action across every screen (e.g., if `Export` is a secondary outline button on the top-right of Table A, don't make it a blue icon-only button on the bottom-left of Table B).
+
+## 20. The Magic Number is 4 (Working Memory Chunking)
+*Human working memory comfortably holds ~**4 chunks** at a time.*
+- Group navigation items, KPI cards, filter pills, card details, and form sections into **3–5 crisp chunks** per view/row.
+- When you have 8+ items (e.g., settings or filters), split them into **labeled sub-groups** of ≤ 4–5 items each so users scan effortlessly.
+
+## 21. Common Page Positioning & Scanning Patterns
+- **F-pattern:** Data tables, search results, dashboards, and docs — put the most critical identifier/title on the **left** and primary action/status aligned cleanly along the row.
+- **Z-pattern:** Landing/hero/empty views — top-left brand → top-right action → center value message → clear bottom-right CTA.
+- **Layer-cake pattern:** Long pages — make headings distinct and scannable so users jump straight to the section they need.
+- **Standard anchors:** Top-left logo (Home), persistent top/left nav, top-right account/primary toolbar actions, predictable modal footer alignment.
+
+## 22. Feedback & System Status
+*Always keep users informed about what is happening, within reasonable time.*
+- **Immediate response:** Show active/loading state instantly on click (`Saving…`, spinner, disabled double-submit).
+- **Clear outcomes:** Confirm success/failure with concise inline messages or toasts (not silent state changes).
+- **Live context:** Show meaningful status metadata (e.g., *Last synced 2m ago*, step `2 of 4`, upload progress, pending badge).
+
+## 23. Error Prevention & Error Handling
+- **Prevent errors first (Nielsen #5):** Use smart defaults, input masks/types, clear format hints, inline validation *before* submit, and explicit confirmation (with consequence stated) for destructive actions — offer **Undo** where possible.
+- **Handle errors humanely (Nielsen #9):** Explain **(1) what happened**, **(2) why** (in plain language, never raw error codes/stack traces), and **(3) the exact next step to fix or retry**. Never wipe the user's filled form data on error.
+
+## 24. Ethical Design (No Dark Patterns or Dopamine Traps)
+- Respect user attention: avoid manipulative urgency, fake scarcity, guilt-trip cancel copy (*"No, I hate saving money"*), hidden opt-outs, or noisy notification spam.
+- Keep micro-delight and progress feedback **honest and purposeful** — celebrate real completed tasks cleanly without forcing compulsive engagement.
+
+## 25. Visceral Reaction (Emotion & First Impression)
+*Users form a gut feeling in the first ~50ms — before reading a word.*
+- Align color warmth/coolness, typography personality, whitespace, and imagery directly with the agreed **brand tone** (e.g., *calm & trustworthy* for ops/fintech vs. *bright & energetic* for consumer products).
+- Avoid sterile, chaotic, or mismatched stock visuals that undercut product trust on first load.
+
+## 26. Web Kit Build Order (Lock Before Screens)
 1. **Brand & Theme Choice** → developer/designer selects palette, fonts, and icon pack.
 2. **Tokens & Variables** → Light + Dark semantic tokens in Figma and CSS.
 3. **Core Primitives** → Button, Input, Select, Checkbox/Switch, Badge, Card, Alert, Dialog, Popover, Table, Tabs, ToggleGroup, Skeleton, Empty state.

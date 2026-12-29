@@ -122,6 +122,7 @@ Always present **2–3 curated, accessible theme options** and let the developer
 - **Lightest → strongest boundaries:** Prefer **(1) subtle background shift** → **(2) single-axis hairline divider** → **(3) bordered card** (strongest).
 - **Avoid box soup:** Don't nest bordered cards inside bordered cards inside bordered cards; keep nesting to **1–2 levels** using spacing or surface tone for inner groups.
 - **One region = one topic:** Never mix unrelated controls or metrics in a card just to fill space. Keep padding, radius, and tokens identical across sibling sections.
+- **Natural, minimal shadows & elevation:** Use **outer (drop) shadows** only for elevated/convex elements (floating popovers, modals, raised cards) and **inner shadows** subtly for recessed/concave states (inputs, pressed controls). Keep one consistent light direction, softly **tint shadows** toward the background hue (never harsh muddy black), ensure shadowed elements have solid fills, and use elevation tokens sparingly rather than shadowing everything.
 
 ## 14. Von Restorff Effect (Drawing Attention)
 *When multiple similar items appear, the one that looks different stands out most.*

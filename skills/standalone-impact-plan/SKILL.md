@@ -7,6 +7,19 @@ description: Create small, standalone, independent execution plans for any featu
 
 Before writing code for **any** feature request or bugfix, draft a small, self-contained plan so there are zero hidden side effects, zero breaking surprises, and zero quick hacks.
 
+## 0. Define Strategy & Priority First (Before Designing or Coding)
+Ensure **shared understanding** across user, designer, developer, and stakeholders before investing effort. Confirm:
+- **Why?** What real problem does this solve, and why does it matter?
+- **Who?** Target users *and* business stakeholders who need to benefit.
+- **Value Loop:** What value goes out to users, and what value comes back to the product/business?
+- **Measurable Success:** A concrete, trackable metric or event (e.g., *X signups, task completion rate, reduced errors*) — never vague goals like *"make it successful"*.
+- **Realistic Constraints:** Time, budget, people, and tech stack — **feasibility** (*can we build it?*) and **viability** (*can we maintain and grow it?*).
+
+Prioritize every proposed feature on **Importance × Feasibility/Viability**:
+- **High × High (*Include or Die*):** Invest most UX/design/engineering craft here.
+- **Medium:** Accommodate cleanly without over-engineering — sometimes *"done"* beats *"perfect"*.
+- **Low × Low:** **Scrap** (new product) or **defer** to a later release (existing product) immediately.
+
 ## 1. Classify & Scope (Keep It Small & Independent)
 - **Type:** `feat` (new) vs. `fix` (bugfix / alignment) vs. `chore` (infra/docs)
 - **Layer:** `Design System` OR `Feature Screen` OR `Infra/Docs` — **never mix** in one plan.
@@ -37,6 +50,7 @@ State explicitly:
 ```markdown
 ### Plan: <Short Title>
 - **Issue / Type / Layer:** #<N> · feat|fix · DS|Screen|Infra
+- **Goal / Success Metric / Priority:** <why + who> · <measurable metric> · High|Medium|Defer
 - **Breaking Change:** No | Yes (<impact + handling>)
 - **Allowed Files:** ...
 - **Forbidden Files:** ...

@@ -45,11 +45,11 @@ for (const rel of [
 }
 
 // 2. Validate logo exists
-const logoPath = path.join(ROOT, "assets", "logo.svg");
+const logoPath = path.join(ROOT, "assets", "logo.png");
 if (fs.existsSync(logoPath) && fs.statSync(logoPath).size > 0) {
-  pass("Logo asset present: assets/logo.svg");
+  pass("Logo asset present: assets/logo.png");
 } else {
-  fail("Missing or empty assets/logo.svg");
+  fail("Missing or empty assets/logo.png");
 }
 
 // 3. Validate JS scripts with node --check

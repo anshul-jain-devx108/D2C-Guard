@@ -173,7 +173,18 @@ Always present **2–3 curated, accessible theme options** and let the developer
 - Align color warmth/coolness, typography personality, whitespace, and imagery directly with the agreed **brand tone** (e.g., *calm & trustworthy* for ops/fintech vs. *bright & energetic* for consumer products).
 - Avoid sterile, chaotic, or mismatched stock visuals that undercut product trust on first load.
 
-## 26. Web Kit Build Order (Lock Before Screens)
+## 26. Visual Style Lock (Pick One — Never Mix Randomly)
+During Brand Discovery, commit to **one cohesive visual style** across the whole product so screens never feel frankensteined:
+- **Minimalism:** Generous whitespace, sharp typography, restrained palette (great for SaaS, docs, B2B apps).
+- **Flat Design:** Clean solid surfaces, crisp edges, subtle hairlines, minimal/no shadows (great for dashboards & admin portals).
+- **Glassmorphism:** Translucent frosted layers (`backdrop-blur`), soft borders — use *sparingly* (overlays/heroes only) and protect text contrast.
+- **Neumorphism / Skeuomorphism:** Soft extruded or tactile real-world cues/shading — use cautiously because low-contrast soft shadows can hurt accessibility.
+- **Brutalism / Neo-Brutalism:** Thick borders, high-contrast colors, raw bold geometry — only when brand explicitly asks for an edgy creative aesthetic.
+- **Editorial / Mixed:** Deliberate blend (e.g., Flat core UI + subtle elevation on modals) documented in tokens — never ad-hoc per screen.
+
+> **Designer's Dilemma check:** Before marking any screen ready, run the **`ux-critique-reviewer`** subagent to diagnose consistency, alignment, spacing, contrast, hierarchy, typography, and style purity objectively.
+
+## 27. Web Kit Build Order (Lock Before Screens)
 1. **Brand & Theme Choice** → developer/designer selects palette, fonts, and icon pack.
 2. **Tokens & Variables** → Light + Dark semantic tokens in Figma and CSS.
 3. **Core Primitives** → Button, Input, Select, Checkbox/Switch, Badge, Card, Alert, Dialog, Popover, Table, Tabs, ToggleGroup, Skeleton, Empty state.

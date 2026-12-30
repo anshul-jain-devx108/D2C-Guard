@@ -15,7 +15,7 @@ Before designing a new feature/screen, confirm:
 - **UX Value Loop & Decision Path:** *Perceive value → Act & confirm → Repeat (trust) → ROI*. Surface only what's needed for the very next step (defer everything else).
 - **3 Requirement Types & Outcome Focus:** Separate what users *say*, *actually need* (root cause), and *don't know they need* (outcome over tool — *"¼-inch hole, not ¼-inch drill"*).
 - **Constraints, Competition & Ownership:** Check locked tech, regulatory/privacy rules, tone, **show-vs-tell ratio**, direct/indirect competitors, and who creates/approves real content.
-- **Align & Speak Up:** Ask open-ended process questions (B2B workflow vs. B2C friction), write agreed scope/names/approvals concisely, and **flag any risk or missing edge case immediately** (*silence = agreement*).
+- **Align & Speak Up:** Ask concise, focused process questions (never dump a 20-question wall; B2B workflow vs. B2C friction), offer **2–3 approaches with trade-offs + a clear recommendation** when open-ended, write agreed scope/names/approvals concisely, and **flag any risk or missing edge case immediately** (*silence = agreement*).
 - **Priority (`Importance × Feasibility/Viability`):** *High×High* (invest craft) · *Medium* (ship cleanly) · *Low×Low* (cut or defer).
 
 ## 1. Classify & Scope (Keep It Small & Independent)

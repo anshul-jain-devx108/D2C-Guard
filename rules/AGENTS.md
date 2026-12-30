@@ -47,3 +47,9 @@ Apply these best practices on every frontend repository so multiple developers a
    - **Always align with latest `dev` before opening a PR:** Before pushing/opening a PR, fetch latest `origin/dev` and rebase or merge it into your working branch (`git fetch origin dev && git rebase origin/dev`), resolve any conflicts, and re-run verification checks.
    - **Always raise PRs targeting `dev`:** Never open feature/fix/DS PRs directly against `test` or `main`. Promote strictly **`dev` → `test` → `main`**.
    - Never commit directly to `dev`, `test`, or `main`.
+
+9. **Clear Developer Communication (ASD-STE100 Simplified Technical English):**
+   - Use **short, direct sentences** (one instruction per sentence, active voice).
+   - Use **simple, common words** — avoid idioms, slang, unnecessary jargon, and filler.
+   - Keep **one word = one meaning** consistently across Issues, PRs, docs, replies, and UI labels.
+   - Write every error, plan, and review finding so any developer can understand and act on the first read.

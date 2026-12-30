@@ -8,7 +8,7 @@
 
 *One Issue. One Layer. One PR. Zero Drift.*
 
-[![Version](https://img.shields.io/badge/version-2.1.0-DF9332?style=flat-square&labelColor=16181D)](https://github.com/anshul-jain-devx108/D2C-Guard)
+[![Version](https://img.shields.io/badge/version-2.2.0-DF9332?style=flat-square&labelColor=16181D)](https://github.com/anshul-jain-devx108/D2C-Guard)
 [![License: MIT](https://img.shields.io/badge/license-MIT-22A05A?style=flat-square&labelColor=16181D)](LICENSE)
 [![Harnesses](https://img.shields.io/badge/works_with-Antigravity%20|%20Claude%20|%20Cursor%20|%20Codex-3B82F6?style=flat-square&labelColor=16181D)](#install)
 [![Skills & Agents](https://img.shields.io/badge/10_skills_·_5_reviewers-8B5CF6?style=flat-square&labelColor=16181D)](#whats-included)

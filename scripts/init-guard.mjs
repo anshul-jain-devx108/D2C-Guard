@@ -7,6 +7,7 @@ import { fileURLToPath } from "node:url";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const TEMPLATE_ROOT = path.resolve(__dirname, "..", "templates", "github");
 const REPO_TEMPLATE_ROOT = path.resolve(__dirname, "..", "templates", "repo");
+const CONFIG_TEMPLATE_PATH = path.resolve(__dirname, "..", "templates", "d2c-guard.config.json");
 
 function parseArgs(argv) {
   const opts = {
@@ -16,6 +17,7 @@ function parseArgs(argv) {
     repo: "",
     labels: false,
     withDocs: false,
+    withConfig: false,
     force: false,
   };
   for (let i = 0; i < argv.length; i++) {
@@ -26,10 +28,11 @@ function parseArgs(argv) {
     else if (arg === "--repo" && argv[i + 1]) opts.repo = argv[++i];
     else if (arg === "--labels") opts.labels = true;
     else if (arg === "--with-docs") opts.withDocs = true;
+    else if (arg === "--with-config") opts.withConfig = true;
     else if (arg === "--force") opts.force = true;
     else if (arg === "--help" || arg === "-h") {
       console.log(
-        "Usage: node init-guard.mjs [--target <dir>] [--owner @handle] [--figma <url>] [--with-docs] [--labels --repo owner/name] [--force]"
+        "Usage: node init-guard.mjs [--target <dir>] [--owner @handle] [--figma <url>] [--with-docs] [--with-config] [--labels --repo owner/name] [--force]"
       );
       process.exit(0);
     }
@@ -93,6 +96,16 @@ if (opts.withDocs && fs.existsSync(REPO_TEMPLATE_ROOT)) {
   const docCopied = copyTemplates(REPO_TEMPLATE_ROOT, opts.target, opts);
   console.log(`Copied ${docCopied.length} repo doc file(s) into ${opts.target}`);
   for (const file of docCopied) console.log(`  + ${file}`);
+}
+
+if (opts.withConfig && fs.existsSync(CONFIG_TEMPLATE_PATH)) {
+  const destConfig = path.join(opts.target, "d2c-guard.config.json");
+  if (fs.existsSync(destConfig) && !opts.force) {
+    console.log("SKIP (exists): d2c-guard.config.json");
+  } else {
+    fs.copyFileSync(CONFIG_TEMPLATE_PATH, destConfig);
+    console.log("Copied config: d2c-guard.config.json");
+  }
 }
 
 if (opts.labels) {

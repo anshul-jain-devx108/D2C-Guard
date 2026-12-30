@@ -9,7 +9,7 @@
       "name": "d2c-guard",
       "source": "./",
       "description": "Design-to-Code (D2C) & GitHub best-practices guardrail for any frontend project: Issue-First plans, strict Design System vs. Feature Screen PR separation, Figma link gates, drift detection, and multi-agent safety.",
-      "version": "2.1.0",
+      "version": "2.2.0",
       "repository": "https://github.com/anshul-jain-devx108/D2C-Guard",
       "license": "MIT"
     }

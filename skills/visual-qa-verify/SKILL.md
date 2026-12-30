@@ -27,6 +27,10 @@ Run the project's full static verification:
    - Zero `console.error` / `pageerror` events
    - Zero horizontal overflow (`scrollWidth <= innerWidth`)
    - All images/logos loaded (`naturalWidth > 0`)
+4. **Playwright Reliability Rules (No Flaky Tests):**
+   - Use **user-facing locators** (`getByRole`, `getByLabel`, `getByText`) — avoid brittle CSS/XPath selectors.
+   - Use **web-first assertions** (`expect(locator).toBeVisible()`) — **never** `page.waitForTimeout(...)`.
+   - Enable `trace: 'on-first-retry'` in CI, and run `@axe-core/playwright` where available for automated a11y checks.
 
 ## 3. Side-by-Side Figma Comparison
 Pull the approved Figma frame screenshot(s) via the `figma` MCP and compare directly against the localhost screenshots across:

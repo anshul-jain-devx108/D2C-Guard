@@ -124,6 +124,36 @@ jobs:
               } catch {}
             }
 
+            // Load optional d2c-guard.config.json from base branch (falls back cleanly to defaults)
+            const config = {
+              maxPrLines: 400,
+              gates: { issue: true, figma: true, scopeSeparation: true },
+              paths: { design: [], screen: [] },
+            };
+            try {
+              const cfgRes = await github.rest.repos.getContent({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                path: "d2c-guard.config.json",
+                ref: pr.base.ref,
+              });
+              if (cfgRes?.data?.content) {
+                const rawCfg = JSON.parse(
+                  Buffer.from(cfgRes.data.content, "base64").toString("utf8")
+                );
+                if (typeof rawCfg.maxPrLines === "number" && rawCfg.maxPrLines > 0) {
+                  config.maxPrLines = rawCfg.maxPrLines;
+                }
+                if (rawCfg.gates && typeof rawCfg.gates === "object") {
+                  config.gates = { ...config.gates, ...rawCfg.gates };
+                }
+                if (Array.isArray(rawCfg.paths?.design)) config.paths.design = rawCfg.paths.design;
+                if (Array.isArray(rawCfg.paths?.screen)) config.paths.screen = rawCfg.paths.screen;
+              }
+            } catch {
+              // Config file is optional — keep defaults
+            }
+
             // 1. Strict Issue / Ticket Gate (rejects casual mentions like "step #2")
             const hasLinkedIssue =
               /\b(close[sd]?|fix(e[sd])?|resolve[sd]?|refs?)\s+#\d+\b/i.test(body) ||
@@ -131,15 +161,17 @@ jobs:
                 body
               );
 
-            if (!hasLinkedIssue) {
-              await safeAddLabels(["needs-issue"]);
-              await upsertComment(
-                "### D2C Guard Check Failed — Missing Issue Link\n\nAdd `Closes #<number>` (or `Refs #<number>` for a lower stacked PR) or a Jira/Linear ticket URL to the PR description."
-              );
-              core.setFailed("No linked issue/ticket found in PR description.");
-              return;
+            if (config.gates.issue !== false) {
+              if (!hasLinkedIssue) {
+                await safeAddLabels(["needs-issue"]);
+                await upsertComment(
+                  "### D2C Guard Check Failed — Missing Issue Link\n\nAdd `Closes #<number>` (or `Refs #<number>` for a lower stacked PR) or a Jira/Linear ticket URL to the PR description."
+                );
+                core.setFailed("No linked issue/ticket found in PR description.");
+                return;
+              }
+              await safeRemoveLabel("needs-issue");
             }
-            await safeRemoveLabel("needs-issue");
 
             if (labels.includes("allow-mixed-scope")) {
               await clearComment();
@@ -159,25 +191,29 @@ jobs:
 
             for (const file of files) {
               const p = file.filename;
+              const matchesExtra = (list) =>
+                list.some((prefix) => prefix && p.startsWith(String(prefix).replace(/^\.\//, "")));
               const isDesign =
                 /(^|\/)(src\/)?components\/(ui|shared)\//.test(p) ||
                 /(^|\/)(src\/)?styles\//.test(p) ||
                 /(^|\/)(src\/app\/)?globals\.css$/.test(p) ||
                 /(^|\/)(src\/)?app\/design-system\//.test(p) ||
-                /(^|\/)(theme|tokens)\.(ts|tsx|js|jsx|css|json)$/i.test(p);
+                /(^|\/)(theme|tokens)\.(ts|tsx|js|jsx|css|json)$/i.test(p) ||
+                matchesExtra(config.paths.design);
 
               const isScreen =
                 !isDesign &&
                 (/(^|\/)(src\/)?(features|pages|screens|views|routes)\//.test(p) ||
                   /(^|\/)(src\/)?app\/.+\/page\.(tsx|jsx|ts|js)$/.test(p) ||
-                  /(^|\/)(src\/)?app\/page\.(tsx|jsx|ts|js)$/.test(p));
+                  /(^|\/)(src\/)?app\/page\.(tsx|jsx|ts|js)$/.test(p) ||
+                  matchesExtra(config.paths.screen));
 
               if (isDesign) designFiles.push(p);
               if (isScreen) screenFiles.push(p);
             }
 
             // 2. Figma Link Gate for frontend PRs
-            if (designFiles.length > 0 || screenFiles.length > 0) {
+            if (config.gates.figma !== false && (designFiles.length > 0 || screenFiles.length > 0)) {
               const hasFigmaLink = /https:\/\/(www\.)?figma\.com\/(design|file)\//i.test(body);
               if (!hasFigmaLink) {
                 await safeAddLabels(["missing-figma"]);
@@ -191,7 +227,7 @@ jobs:
             }
 
             // 3. Strict Layer Separation
-            if (designFiles.length > 0 && screenFiles.length > 0) {
+            if (config.gates.scopeSeparation !== false && designFiles.length > 0 && screenFiles.length > 0) {
               await upsertComment(
                 [
                   "### D2C Guard Check Failed — Mixed Design & Screen Changes",
@@ -235,10 +271,10 @@ jobs:
             else if (screenFiles.length > 0) labelsToAdd.push("feature-screen");
             if (title.startsWith("feat")) labelsToAdd.push("enhancement");
             if (title.startsWith("fix")) labelsToAdd.push("bug");
-            if (changedLines > 400) {
+            if (changedLines > config.maxPrLines) {
               labelsToAdd.push("large-pr");
               core.warning(
-                `Large PR detected (${changedLines} non-lockfile lines > 400). Consider splitting.`
+                `Large PR detected (${changedLines} non-lockfile lines > ${config.maxPrLines}). Consider splitting.`
               );
             }
 

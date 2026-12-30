@@ -1,6 +1,6 @@
 {
   "name": "d2c-guard",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "description": "Design-to-Code (D2C) & GitHub best-practices guardrail plugin for any frontend project.",
   "type": "module",
   "private": true,

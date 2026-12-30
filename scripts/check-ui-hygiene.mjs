@@ -94,10 +94,15 @@ export function scanText(text, filePath = "", config = {}) {
   return findings;
 }
 
-function isIgnoredByConfig(filePath, config) {
-  const norm = String(filePath || "").replace(/\\/g, "/");
+export function isIgnoredByConfig(filePath, config, baseDir = process.cwd()) {
+  const raw = String(filePath || "");
+  const rel = path.isAbsolute(raw) ? path.relative(baseDir, raw) : raw;
+  const norm = rel.replace(/\\/g, "/").replace(/^\.\//, "");
   const patterns = config?.hygiene?.ignorePaths || [];
-  return patterns.some((prefix) => prefix && norm.includes(String(prefix).replace(/\\/g, "/")));
+  return patterns.some((prefix) => {
+    const clean = String(prefix || "").replace(/\\/g, "/").replace(/^\.\//, "");
+    return clean && norm.startsWith(clean);
+  });
 }
 
 function scanDirectory(dir, config) {

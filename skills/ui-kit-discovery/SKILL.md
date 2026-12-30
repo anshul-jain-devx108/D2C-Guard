@@ -24,6 +24,7 @@ Before creating any new component:
 
 ## 3. Follow Supported Component Variants & Props
 - Use only the documented TypeScript props and variants (`variant`, `size`, `tone`, `disabled`, `loading`).
+- Prefer **compound components and explicit variants** over boolean prop sprawl (`isLarge`, `hasIcon`, `isThread`, etc.) when designing or composing reusable primitives.
 - Never bypass component contracts with `as any`, `@ts-ignore`, or brittle inline `style={{ ... }}` overrides.
 
 ## 4. Accessibility & Responsive Design

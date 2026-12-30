@@ -36,7 +36,7 @@ State explicitly:
 - If `Yes`: what breaks (props, API payload, route URL, token/theme, DB schema), who is impacted, and the **safe migration / backwards-compatibility plan**.
 
 ## 4. Engineering Quality (Zero Jugaad · Zero Hardcoding)
-- **Root-cause fix only:** never patch symptoms with hacks (`as any`, `@ts-ignore`, arbitrary `setTimeout`, duplicated components, disabled lint rules).
+- **Root-cause fix only (no trial-and-error):** for bugfixes, **reproduce → isolate root cause → verify hypothesis** before editing code. Never patch symptoms with hacks (`as any`, `@ts-ignore`, arbitrary `setTimeout`, duplicated components, disabled lint rules).
 - **Reuse first:** inspect existing project primitives, helpers, and tokens before creating new ones.
 - **Zero hardcoding:** keep dropdown options, enums, KPIs, labels, and chart series backend-driven / config-driven. If an API contract or requirement is unclear, **Stop and Ask**.
 

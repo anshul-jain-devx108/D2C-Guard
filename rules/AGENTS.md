@@ -30,6 +30,7 @@ Apply these best practices on every frontend repository so multiple developers a
 
 5. **Safe Multi-Agent Collaboration:**
    - One agent owns one Issue and one branch at a time. Never edit files outside the Issue's locked scope or modify shared primitives inside a screen branch.
+   - **Fresh-eyes review handoff:** When invoking a reviewer subagent, pass only the crisp packet (*summary, Issue/requirements, `BASE_SHA..HEAD_SHA` diff*) — not the full noisy chat history.
    - Never add `Co-authored-by:` trailers referencing AI tools in commits or PR descriptions.
 
 6. **Figma-First Approval, Locked UI Kit & Non-Destructive Versioning:**

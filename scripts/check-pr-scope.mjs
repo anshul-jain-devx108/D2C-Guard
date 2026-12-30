@@ -1,14 +1,14 @@
 #!/usr/bin/env node
 import { execFileSync } from "node:child_process";
+import { loadConfig } from "./lib/config.mjs";
 import {
-  MAX_PR_LINES,
   isDesignFile,
   isLockfile,
   isScreenFile,
 } from "./lib/scope-rules.mjs";
 
-function parseArgs(argv) {
-  let base = "dev";
+function parseArgs(argv, defaultBase) {
+  let base = defaultBase;
   for (let i = 0; i < argv.length; i++) {
     if (argv[i] === "--base" && argv[i + 1]) base = argv[++i];
   }
@@ -19,13 +19,28 @@ function git(args) {
   return execFileSync("git", args, { encoding: "utf8" }).trim();
 }
 
-const { base } = parseArgs(process.argv.slice(2));
+function matchesPrefix(filePath, list) {
+  const norm = String(filePath || "").replace(/\\/g, "/").replace(/^\.\//, "");
+  return list.some((prefix) => {
+    const clean = String(prefix || "").replace(/\\/g, "/").replace(/^\.\//, "");
+    return clean && norm.startsWith(clean);
+  });
+}
+
+const config = loadConfig(process.cwd());
+const { base } = parseArgs(process.argv.slice(2), config.branches.base);
 const branch = git(["branch", "--show-current"]);
 const filesOutput = git(["diff", "--name-only", `${base}...HEAD`]);
 const files = filesOutput ? filesOutput.split(/\r?\n/).filter(Boolean) : [];
 
-const designFiles = files.filter(isDesignFile);
-const screenFiles = files.filter(isScreenFile);
+const designFiles = files.filter(
+  (f) => isDesignFile(f) || matchesPrefix(f, config.paths.design)
+);
+const screenFiles = files.filter(
+  (f) =>
+    !designFiles.includes(f) &&
+    (isScreenFile(f) || matchesPrefix(f, config.paths.screen))
+);
 
 let failed = false;
 
@@ -40,7 +55,7 @@ if (files.length > 0 && designFiles.length === 0 && screenFiles.length === 0) {
   );
 }
 
-if (designFiles.length > 0 && screenFiles.length > 0) {
+if (config.gates.scopeSeparation !== false && designFiles.length > 0 && screenFiles.length > 0) {
   console.error("\nFAIL: Mixed Design System and Feature Screen changes detected!");
   console.error("  Design files:");
   for (const f of designFiles) console.error(`    - ${f}`);
@@ -78,9 +93,9 @@ for (const line of numstat.split(/\r?\n/)) {
 }
 
 console.log(`Changed lines (excluding lockfiles): ${changedLines}`);
-if (changedLines > MAX_PR_LINES) {
+if (changedLines > config.maxPrLines) {
   console.warn(
-    `WARN: Large PR (${changedLines} > ${MAX_PR_LINES} lines). Consider splitting for faster review.`
+    `WARN: Large PR (${changedLines} > ${config.maxPrLines} lines). Consider splitting for faster review.`
   );
 }
 

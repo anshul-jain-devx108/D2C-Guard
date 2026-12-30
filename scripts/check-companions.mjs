@@ -2,6 +2,7 @@
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
+import { loadConfig } from "./lib/config.mjs";
 
 const PLUGINS_DIR = path.join(os.homedir(), ".gemini", "config", "plugins");
 
@@ -22,19 +23,39 @@ function hasSkill(name) {
   return candidates.some((p) => fs.existsSync(p));
 }
 
+function usesReact(cwd = process.cwd()) {
+  try {
+    const pkgPath = path.join(cwd, "package.json");
+    if (!fs.existsSync(pkgPath)) return false;
+    const pkg = JSON.parse(fs.readFileSync(pkgPath, "utf8"));
+    return Boolean(
+      pkg.dependencies?.react ||
+        pkg.devDependencies?.react ||
+        pkg.peerDependencies?.react
+    );
+  } catch {
+    return false;
+  }
+}
+
+const config = loadConfig(process.cwd());
 const figmaInstalled = hasPlugin("figma");
 const githubInstalled = hasPlugin("github");
+const playwrightRequired = config.gates.playwright !== false;
 const playwrightInstalled =
   hasPlugin("playwright") ||
   fs.existsSync(path.join(process.cwd(), "node_modules", "playwright")) ||
   fs.existsSync(path.join(process.cwd(), "node_modules", "@playwright", "test"));
+const reactDetected = usesReact(process.cwd());
 const vercelReactBestPracticesInstalled = hasSkill("vercel-react-best-practices");
 
-console.log(`Checking D2C Guard required companions in ${PLUGINS_DIR}\n`);
+console.log(`Checking D2C Guard companions in ${PLUGINS_DIR}\n`);
 
 const missing = [];
 
-if (figmaInstalled) {
+if (config.gates.figma === false) {
+  console.log("  [SKIP] figma      (disabled via d2c-guard.config.json)");
+} else if (figmaInstalled) {
   console.log("  [OK]   figma      (REQUIRED — Figma source of truth)");
 } else {
   console.error("  [FAIL] figma      (MISSING — REQUIRED)");
@@ -50,7 +71,9 @@ if (githubInstalled) {
   missing.push("github");
 }
 
-if (playwrightInstalled) {
+if (!playwrightRequired) {
+  console.log("  [SKIP] playwright (disabled via d2c-guard.config.json)");
+} else if (playwrightInstalled) {
   console.log("  [OK]   playwright (REQUIRED — localhost Light/Dark visual QA vs. Figma)");
 } else {
   console.error("  [FAIL] playwright (MISSING — REQUIRED)");
@@ -58,10 +81,12 @@ if (playwrightInstalled) {
   missing.push("playwright");
 }
 
-if (vercelReactBestPracticesInstalled) {
-  console.log("  [OK]   vercel-react-best-practices (REQUIRED — React/Next.js performance rules)");
+if (!reactDetected) {
+  console.log("  [SKIP] vercel-react-best-practices (no 'react' in package.json)");
+} else if (vercelReactBestPracticesInstalled) {
+  console.log("  [OK]   vercel-react-best-practices (REQUIRED for React — performance rules)");
 } else {
-  console.error("  [FAIL] vercel-react-best-practices (MISSING — REQUIRED)");
+  console.error("  [FAIL] vercel-react-best-practices (MISSING — REQUIRED for React)");
   console.error("         Install via: npx skills add vercel-labs/agent-skills --skill vercel-react-best-practices");
   missing.push("vercel-react-best-practices");
 }
@@ -73,4 +98,4 @@ if (missing.length > 0) {
   process.exit(1);
 }
 
-console.log("RESULT: Ready — Figma, GitHub, Playwright, and vercel-react-best-practices are all available.");
+console.log("RESULT: Ready — all required companions are available.");

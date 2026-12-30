@@ -12,7 +12,7 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-22A05A?style=flat-square&labelColor=16181D)](LICENSE)
 [![Harnesses](https://img.shields.io/badge/works_with-Antigravity%20|%20Claude%20|%20Cursor%20|%20Codex-3B82F6?style=flat-square&labelColor=16181D)](#install)
 [![Skills & Agents](https://img.shields.io/badge/10_skills_·_5_reviewers-8B5CF6?style=flat-square&labelColor=16181D)](#whats-included)
-[![Self Tests](https://img.shields.io/badge/tests-44%2F44_passing-22A05A?style=flat-square&labelColor=16181D)](#self-tests)
+[![Self Tests](https://img.shields.io/badge/tests-45%2F45_passing-22A05A?style=flat-square&labelColor=16181D)](#self-tests)
 
 </div>
 
@@ -47,7 +47,7 @@ Plan (Issue) ──► IA & UX ──► Figma Approval ──► Tokens Only �
 | **`figma`** | Source of truth for UI, tokens & frames | **Required** |
 | **`github`** | Issues, labels, PRs & CI guardrails | **Required** |
 | **`playwright`** | Localhost Light/Dark visual QA vs. Figma | **Required** |
-| **`vercel-react-best-practices`** | React/Next.js performance skill (`npx skills add vercel-labs/agent-skills --skill vercel-react-best-practices`) | **Required** |
+| **`vercel-react-best-practices`** | React/Next.js performance skill (`npx skills add vercel-labs/agent-skills --skill vercel-react-best-practices`) | **Required for React** *(skipped if no `react` in `package.json`)* |
 
 ```bash
 npm run check:companions
@@ -131,11 +131,11 @@ node /path/to/D2C-Guard/scripts/init-guard.mjs \
 ## Modular Adoption & Self-Tests
 
 - **Zero network calls / zero telemetry** — Node built-ins only.
-- **Optional config (`d2c-guard.config.json`)** — copy `templates/d2c-guard.config.json` to customize branches, `maxPrLines`, optional gates (`issue`/`figma`/`playwright`/`scopeSeparation`), custom paths, `ignorePaths`, and `allowHex`.
+- **Optional config (`d2c-guard.config.json`)** — copy via `init-guard.mjs --with-config` (or `templates/d2c-guard.config.json`) to set `branches.base` (used by `check-pr-scope.mjs`), `maxPrLines`, optional gates (`issue`/`figma`/`playwright`/`scopeSeparation`), custom path prefixes (`paths.design`/`paths.screen`), `hygiene.ignorePaths` (start-of-path prefix match), and `hygiene.allowHex`. *(Note: GitHub Actions `on.pull_request.branches` is static, so edit workflow YAML if you trigger on custom branch names.)*
 - **Take only what you need** — drop in just `templates/github/workflows/pr-scope-check.yml` + templates if you prefer your own workflow.
 
 ```bash
-npm test   # 44/44 behavioral & hook tests — runs in CI on every push & PR
+npm test   # 45/45 behavioral & hook tests — runs in CI on every push & PR
 ```
 
 <div align="center">

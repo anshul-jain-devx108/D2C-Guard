@@ -18,7 +18,7 @@ import {
   isScreenFile,
 } from "./lib/scope-rules.mjs";
 import { DEFAULT_CONFIG, loadConfig } from "./lib/config.mjs";
-import { scanText } from "./check-ui-hygiene.mjs";
+import { isIgnoredByConfig, scanText } from "./check-ui-hygiene.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
@@ -339,6 +339,12 @@ test("scanText honors hygiene.allowHex while still catching other hex colors", (
   const cfg = { hygiene: { allowHex: ["#df9332"] } };
   assert.equal(scanText("const a = '#DF9332';", "src/features/a.tsx", cfg).length, 0);
   assert.equal(scanText("const a = '#DF9332'; const b = '#ff0000';", "src/features/a.tsx", cfg).length, 1);
+});
+
+test("isIgnoredByConfig uses start-of-path prefix matching (not substring)", () => {
+  const cfg = { hygiene: { ignorePaths: ["src/ui/", "ui/"] } };
+  assert.equal(isIgnoredByConfig("src/ui/button.tsx", cfg), true);
+  assert.equal(isIgnoredByConfig("src/features/build-ui/page.tsx", cfg), false);
 });
 
 // 9. Web Interface Guidelines anti-pattern checks

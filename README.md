@@ -66,7 +66,7 @@ node /path/to/D2C-Guard/scripts/init-guard.mjs \
 7. Reduced visual regressions and unauthorized design changes.
 
 ## What's Included
-- **8 Skills:** `frontend-pr-guard`, `setup-github-guide`, `standalone-impact-plan`, `ui-ux-brand-foundation`, `ui-kit-discovery`, `figma-design-governance`, `figma-code-sync`, `visual-qa-verify`
+- **9 Skills:** `frontend-pr-guard`, `setup-github-guide`, `standalone-impact-plan`, `ui-ux-brand-foundation`, `ui-kit-discovery`, `typography-standards`, `figma-design-governance`, `figma-code-sync`, `visual-qa-verify`
 - **4 Subagents:** `pr-scope-reviewer`, `visual-qa-reviewer`, `design-drift-auditor`, `merge-request-reviewer`
 - **Live Hooks (Dual-Format):** `hooks/hooks.json` (Claude Code `Write|Edit`) + `hooks.json` (Antigravity `write_file|edit_file`) → `scripts/check-ui-hygiene.mjs` (flags 3/4/6/8-digit `#hex`, `rgb()`/`hsl()`, manual `dark:` overrides, hardcoded `MOCK_`/`DUMMY_` arrays, including `.css` files; fails open on unexpected input)
 - **Shared Rules Module:** `scripts/lib/scope-rules.mjs` (single source of truth for layer classification, issue/Figma link checks, and lockfile filtering)

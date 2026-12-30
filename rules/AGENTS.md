@@ -38,7 +38,7 @@ Apply these best practices on every frontend repository so multiple developers a
    - **Non-Destructive Figma Changes:** Never delete or overwrite an existing approved Figma frame/component in place. Always create a **new version** (e.g. `<Name> · v2 (Proposed)`), show a **side-by-side comparison** (current vs. proposed + diff summary), and only remove/archive the older version after **explicit developer approval**.
 
 7. **Local Test + Playwright Before Every PR & Zero Assumptions (User Journey Gate):**
-   - **Local + Playwright Before Every PR:** Test every development change locally and run **Playwright** verification (Light + Dark, key interactive states, zero console errors, zero overflow) before opening any PR. Never claim a check passed if it was skipped — mark it `not run`.
+   - **Local + Playwright Before Every PR:** Test every development change locally and run **Playwright** verification (Light + Dark, key interactive states, zero console errors, zero overflow) before opening any PR. **Evidence before claims:** never say `done`, `fixed`, or `passing` without fresh command output from the current run (never extrapolate or say *"should pass"*); mark any skipped check `not run`.
    - **Zero Assumptions — Ask Until Clear:** When designing or building any feature/screen, **never** invent or assume behavior from your own reasoning. Ask the user **every** clarifying question needed until the complete **user journey**, edge cases, and all open questions are explicitly resolved. Only start designing or coding once resolved.
 
 8. **Branching Strategy (`dev` → `test` → `main`) & Latest `dev` Alignment:**
